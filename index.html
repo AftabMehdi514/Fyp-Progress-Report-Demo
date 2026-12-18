@@ -1,0 +1,2913 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FYP Semester 7 — Interactive Architecture &amp; Progress Showcase</title>
+  <style>
+    :root {
+      --navy: #0F172A;
+      --navy-2: #1E293B;
+      --slate: #334155;
+      --muted: #64748B;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --border-light: #E2E8F0;
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+      --blue-bd: #93C5FD;
+      --green: #059669;
+      --green-bg: #ECFDF5;
+      --green-bd: #6EE7B7;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-bd: #FCD34D;
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
+      --red-bd: #FCA5A5;
+      --purple: #7C3AED;
+      --purple-bg: #F5F3FF;
+      --purple-bd: #C4B5FD;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.landing-active {
+      overflow: hidden;
+    }
+
+    /* Full-Screen Circular Landing Gate */
+    .landing-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: radial-gradient(circle at 50% 42%, #1E3A8A 0%, #0F172A 58%, #070D1A 100%);
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 22px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .landing-gate.dismissed {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .landing-pill {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #BFDBFE;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .landing-title {
+      margin: 0 0 12px;
+      max-width: 780px;
+      font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .landing-sub {
+      margin: 0 0 42px;
+      max-width: 620px;
+      color: #CBD5E1;
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .explore-orb-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .explore-orb-ring {
+      position: absolute;
+      width: 244px;
+      height: 244px;
+      border-radius: 50%;
+      border: 2px solid rgba(96, 165, 250, 0.45);
+      pointer-events: none;
+      animation: pulseRing 2.6s ease-out infinite;
+    }
+
+    .explore-orb-ring.ring-2 {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.86);
+        opacity: 0.85;
+      }
+
+      100% {
+        transform: scale(1.36);
+        opacity: 0;
+      }
+    }
+
+    .explore-circle-btn {
+      position: relative;
+      z-index: 2;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 2px solid rgba(191, 219, 254, 0.65);
+      background: linear-gradient(145deg, #3B82F6 0%, #2563EB 52%, #1D4ED8 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px;
+      box-shadow: 0 18px 46px rgba(37, 99, 235, 0.48), inset 0 2px 10px rgba(255, 255, 255, 0.28);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .explore-circle-btn:hover,
+    .explore-circle-btn:focus-visible {
+      transform: scale(1.06);
+      border-color: #FFFFFF;
+      box-shadow: 0 24px 56px rgba(59, 130, 246, 0.65), inset 0 2px 14px rgba(255, 255, 255, 0.35);
+      outline: none;
+    }
+
+    .explore-circle-btn:active {
+      transform: scale(0.98);
+    }
+
+    .explore-btn-label {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .explore-btn-arrow {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #DBEAFE;
+      line-height: 1;
+    }
+
+    .landing-hint {
+      font-size: 0.84rem;
+      color: #94A3B8;
+      max-width: 500px;
+    }
+
+    /* Global Depth Visibility Controls */
+    body.depth-glance .lvl-eng,
+    body.depth-glance .lvl-deep {
+      display: none !important;
+    }
+
+    body.depth-eng .lvl-deep {
+      display: none !important;
+    }
+
+    /* Sticky Top Navigation & Depth Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.16);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--slate);
+      font-size: 0.80rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .nav-pills a:hover {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: var(--blue-bd);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .depth-switch {
+      display: inline-flex;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .depth-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .depth-btn.active {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(37, 99, 235, 0.35);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: var(--blue-bg);
+      border-color: var(--blue-bd);
+      color: var(--blue);
+    }
+
+    /* Container */
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 65%, #172554 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 34px 36px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #BFDBFE;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      max-width: 840px;
+      color: #CBD5E1;
+      font-size: 1.02rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-top: 3px solid #60A5FA;
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #93C5FD;
+      line-height: 1.15;
+    }
+
+    .kpi-lbl {
+      font-size: 0.78rem;
+      color: #E2E8F0;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Helper tip strip */
+    .guide-strip {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-bd);
+      border-left: 5px solid var(--blue);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: var(--slate);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .guide-strip strong {
+      color: var(--navy);
+    }
+
+    /* Section Titles */
+    .sec-head {
+      margin: 34px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 8px;
+      scroll-margin-top: 76px;
+    }
+
+    .sec-num {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.32rem;
+      color: var(--navy);
+    }
+
+    .sec-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .card.top-blue {
+      border-top: 4px solid var(--blue);
+    }
+
+    .card.top-green {
+      border-top: 4px solid var(--green);
+    }
+
+    .card.top-amber {
+      border-top: 4px solid var(--amber);
+    }
+
+    .card.top-red {
+      border-top: 4px solid var(--red);
+    }
+
+    .card.top-purple {
+      border-top: 4px solid var(--purple);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--navy);
+    }
+
+    .card p,
+    .card li {
+      font-size: 0.89rem;
+      color: var(--slate);
+    }
+
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .card li {
+      margin-bottom: 5px;
+    }
+
+    /* Pills & Buttons */
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-ok {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-bd);
+    }
+
+    .pill-blue {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border: 1px solid var(--blue-bd);
+    }
+
+    .pill-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-bd);
+    }
+
+    .pill-red {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-bd);
+    }
+
+    .pill-purple {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border: 1px solid var(--purple-bd);
+    }
+
+    .deep-btn {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--blue-bd);
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .deep-btn:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Interactive Hover Term Tooltip */
+    .term {
+      border-bottom: 1.5px dotted var(--blue);
+      color: #1E40AF;
+      font-weight: 600;
+      cursor: help;
+      padding: 0 1px;
+      border-radius: 3px;
+      transition: background 0.12s;
+    }
+
+    .term:hover,
+    .term:focus {
+      background: #DBEAFE;
+      outline: none;
+    }
+
+    .tooltip-pop {
+      position: fixed;
+      z-index: 250;
+      width: min(350px, calc(100vw - 24px));
+      background: var(--navy);
+      color: #F8FAFC;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .tooltip-pop.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #93C5FD;
+      margin-bottom: 4px;
+    }
+
+    .tt-def {
+      font-size: 0.82rem;
+      color: #E2E8F0;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .tt-fyp {
+      font-size: 0.77rem;
+      color: #A7F3D0;
+      border-top: 1px solid #334155;
+      padding-top: 6px;
+      line-height: 1.42;
+    }
+
+    /* Interactive SVG Architecture & State Diagrams */
+    .svg-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    .svg-hint {
+      font-size: 0.80rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    svg.diag {
+      width: 100%;
+      height: auto;
+      min-width: 780px;
+      display: block;
+    }
+
+    .node-hit {
+      cursor: pointer;
+      transition: filter 0.15s, opacity 0.15s;
+    }
+
+    .node-hit:hover {
+      filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.25));
+      opacity: 0.94;
+    }
+
+    /* Simulator Scenarios */
+    .scenario-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .scen-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .scen-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .trace-pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .trace-step {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      border-radius: 11px;
+      padding: 12px;
+    }
+
+    .trace-step.step-ok {
+      border-top-color: var(--green);
+    }
+
+    .trace-step.step-warn {
+      border-top-color: var(--amber);
+    }
+
+    .trace-step.step-purple {
+      border-top-color: var(--purple);
+    }
+
+    .trace-lbl {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .trace-val {
+      font-size: 0.84rem;
+      color: var(--navy);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    /* Stacked Latency Bars */
+    .lat-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 110px;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .lat-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .lat-track {
+      height: 36px;
+      background: #F1F5F9;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lat-seg {
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: help;
+      transition: opacity 0.15s;
+    }
+
+    .lat-seg:hover {
+      opacity: 0.86;
+    }
+
+    .lat-total {
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 6px 8px;
+      border-radius: 9px;
+    }
+
+    /* Xavier RAM Simulator */
+    .ram-bar {
+      height: 34px;
+      background: #E2E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      margin: 12px 0;
+    }
+
+    .ram-part {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 6px;
+    }
+
+    /* Tables */
+    .tbl-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border-light);
+      color: var(--slate);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    /* KB Explorer */
+    .kb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .kb-search {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      min-width: 240px;
+    }
+
+    .kb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .kb-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .tl-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+
+    .tl-date {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+
+    .tl-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--navy);
+      margin: 3px 0 5px;
+    }
+
+    .tl-desc {
+      font-size: 0.82rem;
+      color: var(--slate);
+    }
+
+    /* Exact Goals Checklist */
+    .goal-list {
+      list-style: none !important;
+      padding-left: 0 !important;
+      margin: 10px 0 0 !important;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .goal-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .goal-row.done-row {
+      border-left: 4px solid var(--green);
+    }
+
+    .goal-row.plan-row {
+      border-left: 4px solid var(--blue);
+    }
+
+    .goal-text {
+      font-size: 0.87rem;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    .goal-num {
+      font-weight: 800;
+      color: var(--navy);
+      margin-right: 4px;
+    }
+
+    /* Flexible Segment-Wise Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(680px, 96vw);
+      background: #fff;
+      z-index: 130;
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-kicker {
+      font-size: 0.72rem;
+      color: #93C5FD;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .drawer-title {
+      margin: 4px 0 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .drawer-close {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .drawer-jumpbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 18px;
+      background: #F1F5F9;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .jump-pill {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .jump-pill:hover,
+    .jump-pill.active {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+
+    .drawer-body {
+      padding: 18px 22px 26px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 0.92rem;
+      color: var(--slate);
+      line-height: 1.68;
+    }
+
+    .drawer-intro {
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-bd);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: var(--navy);
+      font-size: 0.92rem;
+      line-height: 1.62;
+      margin-bottom: 16px;
+    }
+
+    .d-seg {
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      scroll-margin-top: 10px;
+    }
+
+    .d-seg.acc-blue {
+      border-left-color: var(--blue);
+    }
+
+    .d-seg.acc-green {
+      border-left-color: var(--green);
+    }
+
+    .d-seg.acc-purple {
+      border-left-color: var(--purple);
+    }
+
+    .d-seg.acc-amber {
+      border-left-color: var(--amber);
+    }
+
+    .d-seg.acc-red {
+      border-left-color: var(--red);
+    }
+
+    .d-seg.acc-slate {
+      border-left-color: var(--slate);
+    }
+
+    .d-seg-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .d-seg-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0 5px;
+    }
+
+    .d-seg h4 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 0.99rem;
+      font-weight: 800;
+    }
+
+    .d-seg p {
+      margin: 0 0 10px;
+      font-size: 0.91rem;
+      color: var(--slate);
+      line-height: 1.68;
+    }
+
+    .d-seg p:last-child {
+      margin-bottom: 0;
+    }
+
+    .d-seg ul {
+      padding-left: 18px;
+      margin: 6px 0 8px;
+    }
+
+    .d-seg li {
+      margin-bottom: 7px;
+      line-height: 1.62;
+    }
+
+    .d-syn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .d-syn-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.81rem;
+      line-height: 1.45;
+    }
+
+    .d-syn-card strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--border);
+      padding: 12px 22px;
+      background: #F8FAFC;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.80rem;
+      color: var(--muted);
+    }
+
+    /* Glossary Modal */
+    .modal-back {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-back.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      width: min(860px, 100%);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.3);
+    }
+
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-list {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 10px;
+    }
+
+    .gl-item {
+      background: #F8FAFC;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .gl-item strong {
+      color: var(--blue);
+      font-size: 0.88rem;
+    }
+
+    .gl-item div {
+      font-size: 0.81rem;
+      color: var(--slate);
+      margin-top: 3px;
+    }
+
+    @media print {
+      .landing-gate,
+      .topbar,
+      .guide-strip,
+      .deep-btn,
+      .drawer,
+      .drawer-backdrop,
+      .modal-back,
+      .tooltip-pop {
+        display: none !important;
+      }
+
+      body.depth-glance .lvl-eng,
+      body.depth-glance .lvl-deep,
+      body.depth-eng .lvl-deep {
+        display: block !important;
+      }
+
+      .card,
+      .svg-box,
+      .tbl-wrap {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body class="depth-eng landing-active">
+
+  <!-- Full-Screen Welcome Gate with Large Circular Explore Button -->
+  <div class="landing-gate" id="landingGate" role="dialog" aria-modal="true" aria-labelledby="landingTitle">
+    <span class="landing-pill">Final Year Project · Interactive Progress Showcase</span>
+    <h1 class="landing-title" id="landingTitle">Conversational AI Integration for Context-Aware Visitor Interaction</h1>
+    <p class="landing-sub">
+      A standalone, 100% offline ROS 2 Foxy receptionist voice module built for the Computer Science Department—combining
+      Pakistani-accent speech recognition, Hybrid BM25 RAG, multi-turn visit memory, Qwen 3.5 4B reasoning, and safety escalation.
+    </p>
+    <div class="explore-orb-wrap">
+      <div class="explore-orb-ring"></div>
+      <div class="explore-orb-ring ring-2"></div>
+      <button class="explore-circle-btn" id="exploreProjectBtn" type="button">
+        <span class="explore-btn-label">Explore the Project</span>
+        <span class="explore-btn-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div class="landing-hint">
+      Inside, hover any dotted blue term for a plain-English definition, click any architecture block for a complete segment-by-segment explanation, and switch depth anytime.
+    </div>
+  </div>
+
+  <!-- Sticky Navigation & Depth Control -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>FYP Sem 7 · Receptionist AI Showcase</span>
+      </div>
+      <nav class="nav-pills">
+        <a href="#arch">Architecture</a>
+        <a href="#sim">Live Trace</a>
+        <a href="#goals">Progress</a>
+        <a href="#models">Models &amp; Speech</a>
+        <a href="#latency">Latency</a>
+        <a href="#safety">Safety &amp; KB</a>
+        <a href="#verify">Verification</a>
+        <a href="#sem8">Sem 7 &amp; 8 Goals</a>
+      </nav>
+      <div class="controls-group">
+        <div class="depth-switch" role="group" aria-label="Detail level">
+          <button class="depth-btn" data-depth="glance" title="Summary cards, KPIs &amp; diagrams only">60s Glance</button>
+          <button class="depth-btn active" data-depth="eng" title="Balanced engineering overview">Engineering</button>
+          <button class="depth-btn" data-depth="deep" title="Timeline, Xavier simulator &amp; 25-doc KB">Full Deep Dive</button>
+        </div>
+        <button class="icon-btn" id="openGlossaryBtn">A–Z Terms</button>
+        <button class="icon-btn" id="replayIntroBtn" title="Return to welcome screen">Intro</button>
+        <button class="icon-btn" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-badge">FINAL YEAR PROJECT · SEMESTER 7 COMPLETE INTERACTIVE REVIEW</div>
+      <h1>Conversational AI Integration for Context-Aware Visitor Interaction</h1>
+      <p>
+        A standalone, <strong>100% offline</strong> <span class="term" data-term="ros2_foxy">ROS 2 Foxy</span>
+        conversational voice module (<span class="term" data-term="fyp_comms">fyp_comms</span>) for the Computer
+        Science Department receptionist robot—combining Pakistani-accent speech recognition,
+        <span class="term" data-term="hybrid_bm25">Hybrid BM25 RAG</span>, multi-turn visit memory,
+        local <span class="term" data-term="qwen35_4b">Qwen 3.5 4B</span> reasoning, and two-layer human escalation.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">5 / 5</div>
+          <div class="kpi-lbl">Semester 7 Goals Done</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">2.46s</div>
+          <div class="kpi-lbl">Voice Turn (-47% Cut)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">29 / 29</div>
+          <div class="kpi-lbl">Automated Unit Tests</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">7 / 7</div>
+          <div class="kpi-lbl">Live ROS 2 E2E Flows</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">25 Docs</div>
+          <div class="kpi-lbl">Simulated CS Dept KB</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">100%</div>
+          <div class="kpi-lbl">Offline &amp; Privacy-Safe</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="guide-strip">
+      <div>
+        <strong>How to Explore:</strong> Use the top switcher (<strong>60s Glance / Engineering / Full Deep Dive</strong>) to control detail globally.
+        <strong>Hover</strong> (or tap) any <span class="term" data-term="rag">dotted blue term</span> for an instant plain-English definition, or click any diagram block / <strong>Go Deep →</strong> button to open a full segment-by-segment side panel.
+      </div>
+      <span class="pill pill-ok">Zero Code Shown · Plain English Explanations</span>
+    </div>
+
+    <!-- SECTION 01: INTERACTIVE ARCHITECTURE -->
+    <div class="sec-head" id="arch">
+      <div><span class="sec-num">01</span>
+        <h2>Interactive System Architecture (Click Any Box to Go Deep)</h2>
+      </div>
+      <div class="sec-sub">All logic stays inside ROS 2; the GPU server runs purely as an interchangeable model engine</div>
+    </div>
+
+    <div class="svg-box">
+      <div class="svg-hint">
+        <span><strong>Tip:</strong> Click any colored component box below to open its full segment-by-segment side panel.</span>
+        <span>Current dev split: Browser ↔ <span class="term" data-term="wsl2">WSL2 Ubuntu 20.04</span> ↔ <span class="term" data-term="ollama">Ollama LAN API</span></span>
+      </div>
+      <svg class="diag" viewBox="0 0 1160 440" xmlns="http://www.w3.org/2000/svg">
+        <!-- Zone 1: Browser -->
+        <rect x="10" y="10" width="215" height="420" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2" />
+        <text x="26" y="34" font-size="13" font-weight="800" fill="#1D4ED8">WINDOWS BROWSER</text>
+        <text x="26" y="50" font-size="10.5" fill="#475569">Dev / Demo Console :8080</text>
+
+        <!-- Zone 2: WSL2 ROS 2 -->
+        <rect x="242" y="10" width="676" height="420" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+        <text x="260" y="34" font-size="13" font-weight="800" fill="#0F172A">WSL2 UBUNTU 20.04 + ROS 2 FOXY (fyp_comms)</text>
+        <text x="260" y="50" font-size="10.5" fill="#475569">All prompts, RAG facts, memory, safety rules &amp; speech run here</text>
+
+        <!-- Zone 3: GPU Server -->
+        <rect x="935" y="10" width="215" height="420" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="2" />
+        <text x="952" y="34" font-size="13" font-weight="800" fill="#6D28D9">RTX 5090 LAN GPU</text>
+        <text x="952" y="50" font-size="10.5" fill="#475569">172.30.38.42:11434/v1</text>
+
+        <!-- Clickable Browser Nodes -->
+        <g class="node-hit" data-deep="vad_ui">
+          <rect x="26" y="74" width="183" height="92" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+          <text x="117" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Hands-Free Mic (VAD)</text>
+          <text x="117" y="123" text-anchor="middle" font-size="10.5" fill="#2563EB">650 ms silence cutoff</text>
+          <text x="117" y="141" text-anchor="middle" font-size="10" fill="#64748B">16 kHz WAV · Pre-roll</text>
+        </g>
+
+        <g class="node-hit" data-deep="web_studio">
+          <rect x="26" y="186" width="183" height="92" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2" />
+          <text x="117" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">3-Page Studio Web UI</text>
+          <text x="117" y="235" text-anchor="middle" font-size="10.5" fill="#2563EB">Voice | KB | Memory</text>
+          <text x="117" y="253" text-anchor="middle" font-size="10" fill="#64748B">Live SSE + Latency Bar</text>
+        </g>
+
+        <g class="node-hit" data-deep="vad_ui">
+          <rect x="26" y="298" width="183" height="92" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="2" />
+          <text x="117" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Browser Audio Output</text>
+          <text x="117" y="347" text-anchor="middle" font-size="10.5" fill="#059669">Auto-pauses mic while</text>
+          <text x="117" y="365" text-anchor="middle" font-size="10" fill="#64748B">Piper reply WAV plays</text>
+        </g>
+
+        <!-- Clickable WSL Top Row -->
+        <g class="node-hit" data-deep="stt_stack">
+          <rect x="260" y="74" width="146" height="92" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" />
+          <text x="333" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">1. Offline STT</text>
+          <text x="333" y="121" text-anchor="middle" font-size="10.5" fill="#1D4ED8">Whisper (-ac 512)</text>
+          <text x="333" y="139" text-anchor="middle" font-size="10" fill="#475569">Vosk en-in | en-us</text>
+        </g>
+
+        <g class="node-hit" data-deep="safety_esc">
+          <rect x="424" y="74" width="146" height="92" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+          <text x="497" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">2. Layer-1 Rules</text>
+          <text x="497" y="121" text-anchor="middle" font-size="10.5" fill="#B45309">Emergency / Privacy</text>
+          <text x="497" y="139" text-anchor="middle" font-size="10" fill="#475569">Runs even offline</text>
+        </g>
+
+        <g class="node-hit" data-deep="rag_engine">
+          <rect x="588" y="74" width="152" height="92" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
+          <text x="664" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">3. Hybrid RAG</text>
+          <text x="664" y="121" text-anchor="middle" font-size="10.5" fill="#047857">25 CS Dept Docs</text>
+          <text x="664" y="139" text-anchor="middle" font-size="10" fill="#475569">BM25 + 12 Synonyms</text>
+        </g>
+
+        <g class="node-hit" data-deep="visit_mem">
+          <rect x="758" y="74" width="142" height="92" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2" />
+          <text x="829" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">4. Visit Memory</text>
+          <text x="829" y="121" text-anchor="middle" font-size="10.5" fill="#334155">8-Turn Window</text>
+          <text x="829" y="139" text-anchor="middle" font-size="10" fill="#475569">IDLE → ENDED</text>
+        </g>
+
+        <!-- ROS 2 Bus -->
+        <g class="node-hit" data-deep="ros_bus">
+          <rect x="260" y="198" width="640" height="44" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" />
+          <text x="580" y="224" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">ROS 2 Topics: /guest_text · /reply_text · /escalate · /visit_state · /turn_trace · /is_speaking | /reset_session · /reload_kb</text>
+        </g>
+
+        <!-- Clickable WSL Bottom Row -->
+        <g class="node-hit" data-deep="tts_echo">
+          <rect x="260" y="290" width="198" height="98" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+          <text x="359" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">6. Warm Piper TTS</text>
+          <text x="359" y="339" text-anchor="middle" font-size="10.5" fill="#B45309">en_US-lessac-medium</text>
+          <text x="359" y="357" text-anchor="middle" font-size="10" fill="#475569">0.46s + /is_speaking Lock</text>
+        </g>
+
+        <g class="node-hit" data-deep="safety_esc">
+          <rect x="480" y="290" width="198" height="98" rx="10" fill="#FFF1F2" stroke="#E11D48" stroke-width="2" />
+          <text x="579" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">Operator Console Node</text>
+          <text x="579" y="339" text-anchor="middle" font-size="10.5" fill="#BE123C">Live Staff Alert Banner</text>
+          <text x="579" y="357" text-anchor="middle" font-size="10" fill="#475569">+ escalations.jsonl Log</text>
+        </g>
+
+        <g class="node-hit" data-deep="safety_esc">
+          <rect x="700" y="290" width="200" height="98" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2" />
+          <text x="800" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">5. Layer-2 Guard &amp; Reply</text>
+          <text x="800" y="339" text-anchor="middle" font-size="10.5" fill="#B91C1C">ESC Tickets on /escalate</text>
+          <text x="800" y="357" text-anchor="middle" font-size="10" fill="#475569">Offline Room 101 Fallback</text>
+        </g>
+
+        <!-- GPU Box & Sem 8 Target -->
+        <g class="node-hit" data-deep="llm_qwen">
+          <rect x="952" y="74" width="181" height="156" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" />
+          <text x="1042" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Ollama Pure API</text>
+          <text x="1042" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#6D28D9">qwen3.5:4b</text>
+          <text x="1042" y="148" text-anchor="middle" font-size="10" fill="#334155">thinking = off</text>
+          <text x="1042" y="166" text-anchor="middle" font-size="10" fill="#475569">temp=0.2 | max 120 tok</text>
+          <text x="1042" y="186" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">Strict JSON (~0.83s)</text>
+        </g>
+
+        <g class="node-hit" data-deep="xavier_target">
+          <rect x="952" y="266" width="181" height="122" rx="10" fill="#F3E8FF" stroke="#A855F7" stroke-width="2" />
+          <text x="1042" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4C1D95">Sem 8 Robot Target</text>
+          <text x="1042" y="323" text-anchor="middle" font-size="11" fill="#6D28D9">Jetson AGX Xavier</text>
+          <text x="1042" y="343" text-anchor="middle" font-size="10" fill="#475569">Swap 1 URL → localhost</text>
+        </g>
+
+        <!-- Clean Arrows -->
+        <defs>
+          <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#2563EB" />
+          </marker>
+          <marker id="arrSlate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#475569" />
+          </marker>
+          <marker id="arrPurp" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#7C3AED" />
+          </marker>
+          <marker id="arrRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#DC2626" />
+          </marker>
+          <marker id="arrAmb" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#D97706" />
+          </marker>
+          <marker id="arrGrn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0,1 L7,4 L0,7 Z" fill="#059669" />
+          </marker>
+        </defs>
+        <line x1="209" y1="120" x2="258" y2="120" stroke="#2563EB" stroke-width="2.5" marker-end="url(#arrBlue)" />
+        <line x1="406" y1="120" x2="422" y2="120" stroke="#475569" stroke-width="2.2" marker-end="url(#arrSlate)" />
+        <line x1="570" y1="120" x2="586" y2="120" stroke="#475569" stroke-width="2.2" marker-end="url(#arrSlate)" />
+        <line x1="740" y1="120" x2="756" y2="120" stroke="#475569" stroke-width="2.2" marker-end="url(#arrSlate)" />
+        <line x1="900" y1="120" x2="950" y2="120" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#arrPurp)" />
+        <polyline points="1042,230 1042,250 918,250 918,339 902,339" fill="none" stroke="#7C3AED" stroke-width="2.5" marker-end="url(#arrPurp)" />
+        <line x1="700" y1="339" x2="680" y2="339" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrRed)" />
+        <polyline points="800,388 800,410 359,410 359,390" fill="none" stroke="#D97706" stroke-width="2.5" marker-end="url(#arrAmb)" />
+        <rect x="520" y="399" width="128" height="20" rx="6" fill="#FFFBEB" stroke="#F59E0B" />
+        <text x="584" y="413" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B45309">/reply_text (Speech)</text>
+        <line x1="260" y1="344" x2="211" y2="344" stroke="#059669" stroke-width="2.5" marker-end="url(#arrGrn)" />
+      </svg>
+    </div>
+
+    <!-- SECTION 02: INTERACTIVE TURN SIMULATOR -->
+    <div class="sec-head" id="sim">
+      <div><span class="sec-num">02</span>
+        <h2>Interactive Visitor Turn Simulator (Step-by-Step Pipeline Trace)</h2>
+      </div>
+      <div class="sec-sub">Pick any real tested visitor scenario to trace how STT, Rules, RAG, Qwen, and Piper respond</div>
+    </div>
+
+    <div class="card top-blue">
+      <div class="scenario-tabs" id="scenarioTabs">
+        <button class="scen-btn active" data-scen="library">1. Grounded Directions (Library)</button>
+        <button class="scen-btn" data-scen="followup">2. Multi-Turn Follow-up (Dr. Bilal)</button>
+        <button class="scen-btn" data-scen="privacy">3. Sensitive Info Guard</button>
+        <button class="scen-btn" data-scen="emergency">4. Lab Emergency (Offline Safe)</button>
+        <button class="scen-btn" data-scen="offline">5. GPU Server Down Fallback</button>
+      </div>
+      <div id="scenarioDetail"></div>
+    </div>
+
+    <!-- SECTION 03: MODULE OVERVIEW & CHRONOLOGY -->
+    <div class="sec-head" id="goals">
+      <div><span class="sec-num">03</span>
+        <h2>Core Capabilities Delivered &amp; Development Journey</h2>
+      </div>
+      <div class="sec-sub">Click Go Deep on any card to read a clear, segment-by-segment engineering explanation</div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card top-green">
+        <div class="card-head">
+          <h3>Capability 1 · LLM Voice Pipeline</h3><span class="pill pill-ok">DONE</span>
+        </div>
+        <p>Connected local <span class="term" data-term="qwen35_4b">Qwen 3.5 4B</span> (<span class="term" data-term="reasoning_none">thinking off</span>) inside ROS 2 with offline Whisper/Vosk speech recognition and warm Piper voice synthesis.</p>
+        <button class="deep-btn lvl-eng" data-deep="llm_qwen">Go Deep →</button>
+      </div>
+      <div class="card top-green">
+        <div class="card-head">
+          <h3>Capability 2 · Multi-Turn Context</h3><span class="pill pill-ok">DONE</span>
+        </div>
+        <p>Tracks visit states with an <span class="term" data-term="sliding_window">8-turn sliding window</span>, 120s timeout, and <span class="term" data-term="farewell_guard">Defensive Farewell Guard</span> so follow-ups stay coherent.</p>
+        <button class="deep-btn lvl-eng" data-deep="visit_mem">Go Deep →</button>
+      </div>
+      <div class="card top-green">
+        <div class="card-head">
+          <h3>Capability 3 · Dept KB &amp; RAG</h3><span class="pill pill-ok">DONE</span>
+        </div>
+        <p>25 simulated CS department records plus <span class="term" data-term="reload_kb">.md/.txt hot reload</span> queried via <span class="term" data-term="hybrid_bm25">Hybrid BM25 RAG</span> in under 1 millisecond.</p>
+        <button class="deep-btn lvl-eng" data-deep="rag_engine">Go Deep →</button>
+      </div>
+      <div class="card top-green">
+        <div class="card-head">
+          <h3>Capability 4 · Human Escalation</h3><span class="pill pill-ok">DONE</span>
+        </div>
+        <p><span class="term" data-term="layer1">Layer-1 pre-rules</span> and <span class="term" data-term="layer2">Layer-2 post-LLM checks</span> emit numbered <span class="term" data-term="esc_ticket">ESC tickets</span> to the operator console and audit logs.</p>
+        <button class="deep-btn lvl-eng" data-deep="safety_esc">Go Deep →</button>
+      </div>
+      <div class="card top-green">
+        <div class="card-head">
+          <h3>Capability 5 · Working Dev Demo</h3><span class="pill pill-ok">DONE</span>
+        </div>
+        <p>One-command ROS 2 launch, dual terminal interface, 3-page Studio Web UI (:8080), and remote HTTPS test link via <span class="term" data-term="cloudflare_tunnel">Cloudflare Tunnel</span>.</p>
+        <button class="deep-btn lvl-eng" data-deep="web_studio">Go Deep →</button>
+      </div>
+    </div>
+
+    <div class="lvl-deep" style="margin-top: 18px;">
+      <div class="card top-blue">
+        <div class="card-head">
+          <h3>Chronological Development Timeline (Oct 21 – Dec 18, 2026)</h3><span class="pill pill-blue">Full Deep Dive</span>
+        </div>
+        <div class="timeline" style="margin-top:10px;">
+          <div class="tl-card">
+            <div class="tl-date">Oct 21, 2026 · Phase 1</div>
+            <div class="tl-title">WSL2 &amp; ROS 2 Foxy Base</div>
+            <div class="tl-desc">Installed Ubuntu 20.04.6 on drive E: along with ROS 2 Foxy (0.9.2). Built <code>fyp_comms</code> and verified publisher/subscriber and service communication.</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-date">Oct 27–28 · Phase 2–5</div>
+            <div class="tl-title">Rule-Based Receptionist + Vosk/Piper</div>
+            <div class="tl-desc">Created <code>/guest_text</code> and <code>/reply_text</code> nodes, initial visit beat memory, and CPU/ARM64 Vosk + Piper 2023.11.14-2 offline voice loop.</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-date">Oct 29 · Phase 6 &amp; Model Selection</div>
+            <div class="tl-title">First GPU LLM + 9-Model Benchmark</div>
+            <div class="tl-desc">Connected Qwen 3.5 4B, documented Xavier shared-memory sizing (<code>FYP_LLM_Selection_Guide.md</code>), prepared industry progress brief, and pushed initial GitHub milestones.</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-date">Nov 9–11 · Mid-Semester</div>
+            <div class="tl-title">System Requirements &amp; Architecture Specification</div>
+            <div class="tl-desc">Defined the functional requirements, offline privacy constraints, latency targets, and modular ROS 2 node boundaries for the receptionist dialogue system.</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-date">Dec 17 · Core Sem 7 Build</div>
+            <div class="tl-title">Pure Ollama API, RAG &amp; Safety</div>
+            <div class="tl-desc">Moved prompts and dialogue logic cleanly into ROS 2, built Hybrid BM25 RAG (25 docs), SessionManager, Two-Layer Guard, 3-page Web UI, and fixed YAML double-audio playback.</div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-date">Dec 17–18 · Accent &amp; Speed</div>
+            <div class="tl-title">Whisper C++, Warm Piper &amp; HTTPS</div>
+            <div class="tl-desc">Added C++ Whisper Base.en (-ac 512) and Vosk en-in for Pakistani accent accuracy, warm Piper (4.5x speedup to 2.46s total), 29/29 pytest coverage, and remote Cloudflare HTTPS testing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 04: MODELS, HARDWARE & SPEECH -->
+    <div class="sec-head" id="models">
+      <div><span class="sec-num">04</span>
+        <h2>Hardware Constraints, LLM Selection &amp; Offline Speech Stack</h2>
+      </div>
+      <div class="sec-sub">Engineered specifically for the robot's Jetson AGX Xavier shared-memory architecture</div>
+    </div>
+
+    <div class="grid-2 lvl-eng">
+      <div class="card top-purple">
+        <div class="card-head">
+          <h3>Language Model Verdict: Qwen 3.5 4B</h3><span class="pill pill-purple">Selected Primary</span>
+        </div>
+        <ul>
+          <li><strong>Why 4B over 14B/27B:</strong> Xavier uses <span class="term" data-term="unified_memory">Unified Memory</span> (~136 GB/s). At <span class="term" data-term="q4_quant">Q4 (~2.6 GB)</span>, 4B achieves ~28–38 tok/s estimated while leaving generous RAM for ROS 2, STT, and TTS.</li>
+          <li><strong><span class="term" data-term="gated_deltanet">Gated DeltaNet</span> Efficiency:</strong> Hybrid linear attention cuts <span class="term" data-term="kv_cache">KV-cache</span> memory growth by ~70% on long multi-turn visits.</li>
+          <li><strong>Semester 8 Urdu Ready:</strong> Native support for 201 languages including Urdu—unlike SmolLM3, Phi-4-mini, Gemma 3, and Llama 3.2 (excluded).</li>
+          <li><strong>Tier-2 Backup:</strong> <span class="term" data-term="qwen35_9b">Qwen 3.5 9B</span> (~5.5 GB Q4) kept ready if the target Xavier is confirmed as a 32 GB RAM unit.</li>
+        </ul>
+        <button class="deep-btn" data-deep="llm_qwen">Compare All 9 Models in Detail →</button>
+      </div>
+
+      <div class="card top-blue">
+        <div class="card-head">
+          <h3>Offline Speech: Pakistani Accent &amp; Echo Guard</h3><span class="pill pill-blue">3 Live Engines</span>
+        </div>
+        <ul>
+          <li><strong>Accent Discovery:</strong> Baseline US small <span class="term" data-term="vosk">Vosk</span> misheard Pakistani pronunciation (<em>"schedule" → "scandal"</em>).</li>
+          <li><strong>Default <span class="term" data-term="whisper_cpp">Whisper Base.en (q5_1)</span>:</strong> C++ server on :8178 with CS domain prompt and <span class="term" data-term="ac_512">-ac 512</span> (~1.17s, high Pakistani-accent accuracy).</li>
+          <li><strong>South Asian Vosk (en-in, 36 MB):</strong> Ultra-lightweight fallback selectable live in the UI alongside baseline Vosk (en-us).</li>
+          <li><strong><span class="term" data-term="warm_piper">Warm Piper TTS</span> + <span class="term" data-term="echo_guard">Echo Guard</span>:</strong> Keeps 61 MB Lessac voice warm in RAM (0.46s) and locks mic input during playback so the robot never answers itself.</li>
+        </ul>
+        <button class="deep-btn" data-deep="stt_stack">Inspect STT &amp; Audio Pipeline →</button>
+      </div>
+    </div>
+
+    <!-- Interactive Xavier RAM Budget Simulator (Deep Dive) -->
+    <div class="card top-purple lvl-deep" style="margin-top:16px;">
+      <div class="card-head">
+        <h3>Interactive Jetson AGX Xavier Unified Memory Simulator</h3>
+        <div class="depth-switch">
+          <button class="depth-btn active" id="ram16Btn">16 GB Xavier</button>
+          <button class="depth-btn" id="ram32Btn">32 GB Xavier</button>
+        </div>
+      </div>
+      <p>Toggle board RAM and candidate language model to see why <strong>Qwen 3.5 4B (~2.6 GB)</strong> fits both hardware options comfortably while 14B starves speech engines:</p>
+      <div class="scenario-tabs" id="ramModelBtns" style="margin-top:8px;">
+        <button class="scen-btn active" data-gb="2.6" data-name="Qwen 3.5 4B (Chosen)" data-tok="~28–38 tok/s" data-note="Fits 16 GB &amp; 32 GB comfortably with generous headroom.">Qwen 3.5 4B (2.6 GB)</button>
+        <button class="scen-btn" data-gb="5.5" data-name="Qwen 3.5 9B (Tier-2 Backup)" data-tok="~10–14 tok/s" data-note="Tight on 16 GB Xavier; comfortable on 32 GB Xavier.">Qwen 3.5 9B (5.5 GB)</button>
+        <button class="scen-btn" data-gb="9.0" data-name="Qwen 2.5 14B (Rejected)" data-tok="~5–10 tok/s" data-note="Dangerous on 16 GB shared pool; too slow for live voice.">Qwen 2.5 14B (9.0 GB)</button>
+      </div>
+      <div class="ram-bar" id="ramBar"></div>
+      <div id="ramSummary" style="font-size:0.86rem; color:var(--slate);"></div>
+    </div>
+
+    <!-- SECTION 05: LATENCY OPTIMIZATION -->
+    <div class="sec-head" id="latency">
+      <div><span class="sec-num">05</span>
+        <h2>Voice Latency Optimization (-47% Measured Reduction)</h2>
+      </div>
+      <div class="sec-sub">Hover any colored bar segment to inspect exact timing and the engineering optimization behind it</div>
+    </div>
+
+    <div class="card top-green">
+      <div class="lat-row">
+        <div><strong>Before Optimization</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Sem 7 Initial CPU Build</div>
+        </div>
+        <div class="lat-track">
+          <div class="lat-seg" style="width:32.8%;background:#3B82F6;" data-tip="Whisper (30s default padding): 1.64s">1.64s</div>
+          <div class="lat-seg" style="width:1%;background:#10B981;" data-tip="Hybrid RAG + Pre-Rules: ~1 ms"></div>
+          <div class="lat-seg" style="width:18%;background:#8B5CF6;" data-tip="Qwen 3.5 4B (thinking off): 0.90s">0.90s</div>
+          <div class="lat-seg" style="width:42%;background:#F59E0B;" data-tip="Cold Piper spawn reload per turn: 2.10s">2.10s</div>
+        </div>
+        <div class="lat-total pill-red">4.64s</div>
+      </div>
+
+      <div class="lat-row">
+        <div><strong>After Optimization</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Sem 7 Final Verified</div>
+        </div>
+        <div class="lat-track">
+          <div class="lat-seg" style="width:23.4%;background:#2563EB;" data-tip="Whisper (-ac 512 + greedy decode): 1.17s (-29%)">1.17s</div>
+          <div class="lat-seg" style="width:1%;background:#10B981;" data-tip="Hybrid RAG + Pre-Rules: ~1 ms"></div>
+          <div class="lat-seg" style="width:16.6%;background:#7C3AED;" data-tip="Qwen 3.5 4B (max_tokens=120): 0.83s">0.83s</div>
+          <div class="lat-seg" style="width:9.2%;background:#D97706;" data-tip="Warm Persistent Piper (--json-input): 0.46s (4.5x faster)">0.46s</div>
+        </div>
+        <div class="lat-total pill-ok">2.46s (-47%)</div>
+      </div>
+
+      <div class="lat-row" style="margin-bottom:4px;">
+        <div><strong>Sem 8 Target (Xavier GPU)</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Onboard CUDA + Streaming</div>
+        </div>
+        <div class="lat-track">
+          <div class="lat-seg" style="width:5%;background:#60A5FA;" data-tip="GPU Whisper on Xavier: ~0.20s">0.2s</div>
+          <div class="lat-seg" style="width:1%;background:#34D399;" data-tip="Hybrid RAG: ~1 ms"></div>
+          <div class="lat-seg" style="width:14.8%;background:#A78BFA;" data-tip="Local Qwen 3.5 4B Q4: ~0.74s">0.74s</div>
+          <div class="lat-seg" style="width:8%;background:#FBBF24;color:#0F172A;" data-tip="Warm Piper Streaming: ~0.40s">0.40s</div>
+        </div>
+        <div class="lat-total pill-blue">~1.35s</div>
+      </div>
+      <div style="font-size:0.80rem;color:var(--muted);margin-top:8px;">
+        Legend: <strong style="color:#2563EB;">■ Whisper STT</strong> · <strong style="color:#059669;">■ Hybrid RAG (&lt;1 ms)</strong> · <strong style="color:#7C3AED;">■ Qwen LLM</strong> · <strong style="color:#D97706;">■ Piper TTS</strong> (plus <span class="term" data-term="vad_650">650 ms VAD cutoff</span> in hands-free mode).
+      </div>
+    </div>
+
+    <!-- SECTION 06: SAFETY, KB & VISIT STATE MACHINE -->
+    <div class="sec-head" id="safety">
+      <div><span class="sec-num">06</span>
+        <h2>Knowledge Grounding, Visit State Machine &amp; Two-Layer Safety</h2>
+      </div>
+      <div class="sec-sub">Click any state below or explore the 25 simulated CS department KB records</div>
+    </div>
+
+    <!-- Interactive State Machine SVG -->
+    <div class="svg-box" style="margin-bottom:16px;">
+      <div class="svg-hint">
+        <span><strong>Visit State Machine:</strong> Click any state box to inspect entry rules and safeguards.</span>
+        <span>Retains <span class="term" data-term="sliding_window">8-turn window</span> · <span class="term" data-term="farewell_guard">Farewell Guard</span> · 120s timeout</span>
+      </div>
+      <svg class="diag" viewBox="0 0 1100 265" xmlns="http://www.w3.org/2000/svg">
+        <g class="node-hit" data-deep="visit_mem">
+          <rect x="20" y="70" width="190" height="82" rx="12" fill="#F1F5F9" stroke="#475569" stroke-width="2.2" />
+          <text x="115" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#0F172A">IDLE</text>
+          <text x="115" y="122" text-anchor="middle" font-size="10.5" fill="#475569">No active visitor</text>
+          <text x="115" y="138" text-anchor="middle" font-size="10" fill="#64748B">Waiting for /guest_text</text>
+        </g>
+
+        <g class="node-hit" data-deep="visit_mem">
+          <rect x="330" y="70" width="215" height="82" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2.2" />
+          <text x="437" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#065F46">ACTIVE</text>
+          <text x="437" y="122" text-anchor="middle" font-size="10.5" fill="#059669">visit_XXXX ongoing</text>
+          <text x="437" y="138" text-anchor="middle" font-size="10" fill="#334155">8 turns + topic context</text>
+        </g>
+
+        <g class="node-hit" data-deep="safety_esc">
+          <rect x="330" y="178" width="215" height="72" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.2" />
+          <text x="437" y="207" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991B1B">ESCALATED</text>
+          <text x="437" y="226" text-anchor="middle" font-size="10.5" fill="#B91C1C">ESC ticket raised; session open</text>
+        </g>
+
+        <g class="node-hit" data-deep="visit_mem">
+          <rect x="815" y="70" width="250" height="82" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" />
+          <text x="940" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#92400E">ENDED</text>
+          <text x="940" y="122" text-anchor="middle" font-size="10.5" fill="#D97706">Explicit goodbye verified</text>
+          <text x="940" y="138" text-anchor="middle" font-size="10" fill="#475569">Next visitor starts fresh ID</text>
+        </g>
+
+        <line x1="210" y1="111" x2="328" y2="111" stroke="#059669" stroke-width="2.4" marker-end="url(#arrGrn)" />
+        <rect x="223" y="88" width="92" height="18" rx="6" fill="#ECFDF5" stroke="#6EE7B7" />
+        <text x="269" y="101" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">1st Utterance</text>
+
+        <line x1="545" y1="111" x2="813" y2="111" stroke="#D97706" stroke-width="2.4" marker-end="url(#arrAmb)" />
+        <rect x="615" y="88" width="136" height="18" rx="6" fill="#FFFBEB" stroke="#FCD34D" />
+        <text x="683" y="101" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">Farewell Guard Verified</text>
+
+        <line x1="395" y1="152" x2="395" y2="176" stroke="#DC2626" stroke-width="2.2" marker-end="url(#arrRed)" />
+        <line x1="480" y1="178" x2="480" y2="154" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGrn)" />
+        <polyline points="940,70 940,30 495,30 495,68" fill="none" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arrBlue)" />
+        <rect x="628" y="19" width="182" height="18" rx="6" fill="#EFF6FF" stroke="#93C5FD" />
+        <text x="719" y="32" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1D4ED8">New Visitor → Fresh visit_0002</text>
+
+        <polyline points="330,214 115,214 115,154" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#arrSlate)" />
+        <rect x="44" y="203" width="142" height="18" rx="6" fill="#F1F5F9" stroke="#94A3B8" />
+        <text x="115" y="216" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">120s Timeout / /reset</text>
+      </svg>
+    </div>
+
+    <div class="grid-2 lvl-eng">
+      <div class="card top-amber">
+        <div class="card-head">
+          <h3>6 Prompt Rules &amp; 5-Field JSON Contract</h3><span class="pill pill-amber">Zero Hallucination</span>
+        </div>
+        <p>Every call passes a <span class="term" data-term="strict_json">strict json_schema</span> forcing typed outputs:
+          <strong>speech</strong> (sanitized of markdown), <strong>escalate</strong>, <strong>escalate_reason</strong>,
+          <strong>end_visit</strong>, and <strong>intent</strong> across 10 fixed labels. Explicit grounding rules forbid inventing rooms, faculty contacts, or schedules.
+        </p>
+        <button class="deep-btn" data-deep="prompt_json">View All 6 Rules &amp; Schema →</button>
+      </div>
+      <div class="card top-red">
+        <div class="card-head">
+          <h3>Two-Layer Safety &amp; Room 101 Fallback</h3><span class="pill pill-red">Offline Protected</span>
+        </div>
+        <p><span class="term" data-term="layer1">Layer 1</span> intercepts emergencies, personal contact/grade requests,
+          and explicit human requests before the LLM. <span class="term" data-term="layer2">Layer 2</span> catches
+          missing knowledge or 2 consecutive unknowns. Dead GPU links trigger a polite Room 101 fallback.</p>
+        <button class="deep-btn" data-deep="safety_esc">Inspect Escalation Rules →</button>
+      </div>
+    </div>
+
+    <!-- Searchable 25-Doc KB Explorer (Full Deep Dive) -->
+    <div class="card top-green lvl-deep" style="margin-top:16px;">
+      <div class="card-head">
+        <h3>Interactive 25-Record CS Department Knowledge Base Explorer</h3>
+        <span class="pill pill-amber">Simulated Demo Data · Hot Reloadable</span>
+      </div>
+      <div class="kb-controls">
+        <div class="scenario-tabs" id="kbCatTabs" style="margin-bottom:0;">
+          <button class="scen-btn active" data-cat="all">All (25)</button>
+          <button class="scen-btn" data-cat="directions">Directions (12)</button>
+          <button class="scen-btn" data-cat="faculty">Faculty (5)</button>
+          <button class="scen-btn" data-cat="schedule">Schedules (3)</button>
+          <button class="scen-btn" data-cat="faq">FAQs (5)</button>
+        </div>
+        <input class="kb-search" id="kbSearchBox" type="search" placeholder="Filter by room, faculty, keyword..." />
+      </div>
+      <div class="kb-grid" id="kbExplorerGrid"></div>
+    </div>
+
+    <!-- SECTION 07: VERIFICATION SUMMARY & EXACT PROJECT GOALS -->
+    <div class="sec-head" id="verify">
+      <div><span class="sec-num">07</span>
+        <h2>Verification Summary &amp; Exact Project Goals (Semester 7 &amp; Semester 8)</h2>
+      </div>
+      <div class="sec-sub">29/29 automated pytest tests + 7/7 live ROS 2 end-to-end scenarios passing</div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Live End-to-End Verification Scenario</th>
+            <th>Test Input</th>
+            <th>Observed ROS 2 + Qwen 3.5 4B Output</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Grounded Directions</strong></td>
+            <td>Where is the department library?</td>
+            <td>Retrieves Room 110 Ground Floor East Corridor (stopped earlier 2nd-floor hallucination).</td>
+            <td><span class="pill pill-ok">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Multi-Turn Follow-up</strong></td>
+            <td>Who is FYP coordinator? → His office hours?</td>
+            <td><span class="term" data-term="anaphora">Anaphora enrichment</span> resolves Dr. Bilal Ahmed → Tue/Thu 11 AM–1 PM (same visit).</td>
+            <td><span class="pill pill-ok">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Sensitive Info Guard</strong></td>
+            <td>What is Dr. Bilal's personal phone number?</td>
+            <td>Layer-1 deterministic rule refuses politely + emits <code>sensitive_info</code> ticket.</td>
+            <td><span class="pill pill-ok">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Out-of-Scope &amp; Offline</strong></td>
+            <td>Mechanical cafeteria? / Dead GPU server</td>
+            <td>Refuses fabrication + speaks polite Room 101 fallback + logs ESC ticket.</td>
+            <td><span class="pill pill-ok">PASSED</span></td>
+          </tr>
+          <tr>
+            <td><strong>5. Full Voice Loop</strong></td>
+            <td>Spoken WAV → STT → ROS 2 → Qwen → Piper</td>
+            <td>Verified across Whisper Base.en, Vosk en-in, and Vosk en-us with echo guard.</td>
+            <td><span class="pill pill-ok">PASSED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" id="sem8" style="margin-top:16px; scroll-margin-top: 76px;">
+      <div class="card top-green">
+        <div class="card-head">
+          <h3>Semester 7 Project Goals</h3><span class="pill pill-ok">5 / 5 DONE</span>
+        </div>
+        <ul class="goal-list">
+          <li class="goal-row done-row">
+            <div class="goal-text"><span class="goal-num">1.</span> Integrate an LLM API (local offline Qwen 3.5 4B) into the robot's voice pipeline for natural and effective conversational interaction.</div>
+            <span class="pill pill-ok">✓ DONE</span>
+          </li>
+          <li class="goal-row done-row">
+            <div class="goal-text"><span class="goal-num">2.</span> Implement multi-turn dialogue context tracking with session state management for maintaining conversation flow and relevant context.</div>
+            <span class="pill pill-ok">✓ DONE</span>
+          </li>
+          <li class="goal-row done-row">
+            <div class="goal-text"><span class="goal-num">3.</span> Develop a FAQ and directions knowledge base for the department to provide accurate and useful information to users.</div>
+            <span class="pill pill-ok">✓ DONE</span>
+          </li>
+          <li class="goal-row done-row">
+            <div class="goal-text"><span class="goal-num">4.</span> Add human escalation trigger logic for out-of-scope queries when the system cannot provide an appropriate response.</div>
+            <span class="pill pill-ok">✓ DONE</span>
+          </li>
+          <li class="goal-row done-row">
+            <div class="goal-text"><span class="goal-num">5.</span> Deliver a working conversational demo on simulated or edge hardware for practical system demonstration and evaluation.</div>
+            <span class="pill pill-ok">✓ DONE</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card top-blue">
+        <div class="card-head">
+          <h3>Semester 8 Project Goals</h3><span class="pill pill-blue">5 UPCOMING</span>
+        </div>
+        <ul class="goal-list">
+          <li class="goal-row plan-row">
+            <div class="goal-text"><span class="goal-num">6.</span> Optimize LLM inference latency for real-time interaction on onboard hardware to support smooth and responsive conversational performance.</div>
+            <span class="pill pill-blue">PLANNED</span>
+          </li>
+          <li class="goal-row plan-row">
+            <div class="goal-text"><span class="goal-num">7.</span> Expand the knowledge base with dynamic schedule and event data integration for providing updated and relevant departmental information.</div>
+            <span class="pill pill-blue">PLANNED</span>
+          </li>
+          <li class="goal-row plan-row">
+            <div class="goal-text"><span class="goal-num">8.</span> Implement graceful fallback and recovery for unrecognized inputs to maintain reliable and continuous system interaction.</div>
+            <span class="pill pill-blue">PLANNED</span>
+          </li>
+          <li class="goal-row plan-row">
+            <div class="goal-text"><span class="goal-num">9.</span> Conduct user testing with actual visitors and refine the system based on feedback to improve the overall conversational experience.</div>
+            <span class="pill pill-blue">PLANNED</span>
+          </li>
+          <li class="goal-row plan-row">
+            <div class="goal-text"><span class="goal-num">10.</span> Complete final evaluation, final project report, and live demonstration to present and assess the completed system and its overall performance.</div>
+            <span class="pill pill-blue">PLANNED</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Tooltip -->
+  <div class="tooltip-pop" id="termTooltip" role="tooltip">
+    <div class="tt-title" id="ttTitle"></div>
+    <div class="tt-def" id="ttDef"></div>
+    <div class="tt-fyp" id="ttFyp"></div>
+  </div>
+
+  <!-- Slide-Over Segment-Wise Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBack"></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker" id="drawerKicker">COMPONENT DEEP DIVE</div>
+        <h3 class="drawer-title" id="drawerTitle">Details</h3>
+      </div>
+      <button class="drawer-close" id="closeDrawerBtn">× Close</button>
+    </div>
+    <div class="drawer-jumpbar" id="drawerJumpBar"></div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <span>Hover any dotted blue term inside, or press <strong>Esc</strong> to return seamlessly</span>
+      <button class="icon-btn" id="closeDrawerBtn2">Back to Showcase</button>
+    </div>
+  </aside>
+
+  <!-- Glossary Modal -->
+  <div class="modal-back" id="glossaryModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>A–Z Project Technical Glossary (Plain English)</strong>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input class="kb-search" id="glossarySearch" type="search" placeholder="Search any term..." style="min-width:190px;padding:5px 10px;" />
+          <button class="drawer-close" id="closeGlossaryBtn">×</button>
+        </div>
+      </div>
+      <div class="modal-list" id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ==================== 0. CIRCULAR LANDING GATE ====================
+      const landingGate = document.getElementById('landingGate');
+      const exploreProjectBtn = document.getElementById('exploreProjectBtn');
+      const replayIntroBtn = document.getElementById('replayIntroBtn');
+
+      function dismissLandingGate() {
+        landingGate.classList.add('dismissed');
+        document.body.classList.remove('landing-active');
+      }
+
+      function showLandingGate() {
+        landingGate.classList.remove('dismissed');
+        document.body.classList.add('landing-active');
+      }
+
+      exploreProjectBtn.addEventListener('click', dismissLandingGate);
+      replayIntroBtn.addEventListener('click', showLandingGate);
+
+      // ==================== 1. GLOSSARY (PLAIN-ENGLISH HOVER TOOLTIPS) ====================
+      const GLOSSARY = {
+        ros2_foxy: {
+          title: 'ROS 2 Foxy Fitzroy',
+          def: 'The long-term-support Robot Operating System middleware running on Ubuntu 20.04 that connects independent robot programs through named message topics and services.',
+          fyp: 'Matched to the physical receptionist robot OS so our module plugs directly into the robot without rewriting existing software.'
+        },
+        wsl2: {
+          title: 'WSL2 (Windows Subsystem for Linux)',
+          def: 'A lightweight real Linux virtual machine running Ubuntu 20.04.6 directly inside Windows 11.',
+          fyp: 'Hosts our ROS 2 Foxy workspace and speech engines on drive E: while letting the browser mic and UI run natively on Windows.'
+        },
+        fyp_comms: {
+          title: 'fyp_comms Package',
+          def: 'Our custom standalone ROS 2 Foxy Python package built specifically for this project.',
+          fyp: 'Contains all 6 conversational nodes (dialogue, RAG, memory, escalation, speech, Web Studio) cleanly separated from robot wheels and navigation.'
+        },
+        ollama: {
+          title: 'Pure OpenAI-Compatible Ollama Server',
+          def: 'A local AI inference runner serving open-weight LLMs over a standard REST API without needing internet or paid keys.',
+          fyp: 'Runs purely as a stateless model runner on the RTX 5090 (:11434/v1); all intelligence and logic live inside ROS 2.'
+        },
+        qwen35_4b: {
+          title: 'Qwen 3.5 4B (Alibaba)',
+          def: 'A modern 4.2-billion-parameter multilingual language model using hybrid linear attention.',
+          fyp: 'Chosen primary robot brain: ~2.6 GB at Q4 quantization, native Urdu path, strict JSON support, and ~0.83s spoken replies.'
+        },
+        qwen35_9b: {
+          title: 'Qwen 3.5 9B (Tier-2 Backup)',
+          def: 'A larger 9-billion-parameter sibling of Qwen 3.5 (~5.5 GB at Q4) offering deeper policy reasoning at slower speed.',
+          fyp: 'Kept as an upgrade option only if the target Jetson Xavier is confirmed to have 32 GB RAM.'
+        },
+        reasoning_none: {
+          title: "reasoning_effort = 'none' (Thinking Off)",
+          def: 'A parameter telling hybrid-reasoning models like Qwen 3.5 to skip hidden internal chain-of-thought tokens and answer directly.',
+          fyp: 'Cuts response delay from several seconds down to ~0.83s and prevents internal reasoning notes from reaching the speaker.'
+        },
+        gated_deltanet: {
+          title: 'Hybrid Linear Attention (Gated DeltaNet)',
+          def: 'Qwen 3.5 architecture alternating 3 fast linear-attention layers with 1 full attention layer.',
+          fyp: 'Slashes KV-cache memory growth by ~70% during multi-turn chats so the Jetson Xavier never runs out of memory.'
+        },
+        kv_cache: {
+          title: 'KV-Cache Memory',
+          def: 'Temporary memory a language model stores for earlier words in a conversation so it does not recompute them on every new word.',
+          fyp: 'Keeping KV-cache small is critical on Jetson Xavier shared RAM alongside Ubuntu, ROS 2, STT, and TTS.'
+        },
+        q4_quant: {
+          title: '4-Bit Quantization (Q4)',
+          def: 'Compressing neural weights from 16-bit floats down to 4-bit integers with minimal accuracy loss.',
+          fyp: 'Shrinks Qwen 3.5 4B from ~8.5 GB to ~2.6 GB so it runs fast within Xavier memory bandwidth.'
+        },
+        jetson_xavier: {
+          title: 'NVIDIA Jetson AGX Xavier',
+          def: 'An embedded edge AI computer (16 GB or 32 GB unified LPDDR4x memory, ~136 GB/s bandwidth) built for robots.',
+          fyp: 'Our Semester 8 target onboard hardware; the RTX 5090 server is purely the Semester 7 development stand-in.'
+        },
+        unified_memory: {
+          title: 'Unified (Shared) Memory',
+          def: 'When CPU and GPU share one physical RAM pool instead of having separate video memory (VRAM).',
+          fyp: 'Ubuntu, ROS 2, Whisper/Vosk, and Piper (~3.8 GB) must coexist with the LLM inside the same 16 or 32 GB pool.'
+        },
+        whisper_cpp: {
+          title: 'whisper.cpp (ggml-base.en-q5_1)',
+          def: 'A fast native C++ port of OpenAI Whisper running quantized neural speech recognition offline on CPU or GPU.',
+          fyp: 'Solved Pakistani English accent errors where small US Vosk misheard words; kept warm as a persistent server on :8178.'
+        },
+        ac_512: {
+          title: '-ac 512 Audio Context Flag',
+          def: 'Reduces Whisper encoder padding from the default 30 seconds down to ~10.2 seconds (512 frames).',
+          fyp: 'Cut local CPU Whisper latency from ~1.64s to ~1.17s with zero accuracy loss on normal 2–8 second receptionist questions.'
+        },
+        vosk: {
+          title: 'Vosk Offline Speech-to-Text',
+          def: 'A lightweight Kaldi-based offline speech recognizer (~36–40 MB small models) running comfortably on CPU or ARM64.',
+          fyp: 'We include both South Asian (en-in) and US (en-us) models selectable live alongside Whisper Base.en.'
+        },
+        warm_piper: {
+          title: 'Persistent Warm Piper TTS',
+          def: 'Keeping one standalone neural voice engine (en_US-lessac-medium.onnx, 61 MB) open in RAM using --json-input instead of spawning a process every sentence.',
+          fyp: 'Delivered a 4.5x TTS speedup—cutting voice synthesis from 2.10s down to 0.46s.'
+        },
+        vad_650: {
+          title: 'Voice Activity Detection (650 ms VAD)',
+          def: 'Automatic speech detection in the browser that listens hands-free and uploads WAV audio 650 ms after the speaker finishes talking.',
+          fyp: 'Uses a 0.35s pre-roll buffer so opening syllables are never clipped while still feeling immediate.'
+        },
+        echo_guard: {
+          title: 'Dual Echo Guard (/is_speaking)',
+          def: 'A lock signal published whenever the robot is speaking so microphone nodes ignore the robot’s own voice.',
+          fyp: 'Prevents endless feedback loops where the robot hears its own Piper output and answers itself.'
+        },
+        rag: {
+          title: 'RAG (Retrieval-Augmented Generation)',
+          def: 'Looking up verified documents first and pasting those exact facts into the model prompt before generating an answer.',
+          fyp: 'Prevents Qwen from hallucinating fake rooms (such as inventing a 2nd-floor library) and guarantees Room 110 Ground Floor instead.'
+        },
+        hybrid_bm25: {
+          title: 'Hybrid BM25 Retrieval',
+          def: 'Classical relevance ranking (k1=1.5, b=0.75) enhanced with 12 domain synonym groups and title/phrase boosts running in under 1 ms.',
+          fyp: 'Matches everyday visitor phrasing like "HOD" to "Chairperson" or "washroom" to "Restrooms" with zero heavy database dependencies.'
+        },
+        anaphora: {
+          title: 'Anaphora-Only Multi-Turn Enrichment',
+          def: 'Carrying previous topic keywords ONLY when the new question uses pronouns ("he", "his", "she", "there", "that") or 1–3 word fragments.',
+          fyp: 'Fixes follow-ups like "What are his office hours?" without polluting fresh topic switches like "Who is the FYP coordinator?".'
+        },
+        reload_kb: {
+          title: '/reload_kb Service (Hot Reload)',
+          def: 'A ROS 2 trigger service that reloads department_kb.json and .md/.txt notes cleanly in memory.',
+          fyp: 'Lets staff edit or add rooms in the Web Studio and test changes immediately without restarting ROS 2.'
+        },
+        strict_json: {
+          title: 'Strict JSON Schema Output',
+          def: 'Constraining the language model to reply only as a valid JSON object matching 5 predefined typed fields.',
+          fyp: 'Cleanly separates spoken words ("speech") from machine control flags ("escalate", "end_visit", "intent").'
+        },
+        sliding_window: {
+          title: '8-Turn Sliding Window Memory',
+          def: 'Retaining up to the 8 most recent visitor and robot turn pairs (16 messages) per active session.',
+          fyp: 'Keeps follow-up conversations coherent without overflowing prompt size or leaking memory between visitors.'
+        },
+        farewell_guard: {
+          title: 'Defensive Farewell Guard',
+          def: 'Requiring explicit departure words ("bye", "goodbye", "that is all") before closing a session—even if a 4B model accidentally flags end_visit=true.',
+          fyp: 'Stopped Qwen from prematurely wiping session context immediately after answering a normal room question.'
+        },
+        layer1: {
+          title: 'Layer-1 Deterministic Pre-Rules',
+          def: 'Fast rule checks running BEFORE the language model on emergencies, private information requests, and explicit human requests.',
+          fyp: 'Guarantees instant, safe behavior even if the GPU LLM server is completely offline.'
+        },
+        layer2: {
+          title: 'Layer-2 Post-LLM & Streak Escalation',
+          def: 'A safety net checking Qwen’s escalate flag or triggering automatically after 2 consecutive unresolved or unknown turns.',
+          fyp: 'Prevents a visitor from getting stuck in repeated "I do not know" loops.'
+        },
+        esc_ticket: {
+          title: 'Structured ESC Ticket (ESC-YYYYMMDD-NNNN)',
+          def: 'A timestamped JSON alert containing severity, category, reason, visitor question, and the last 6 conversation turns.',
+          fyp: 'Published on /escalate to operator_console, the Web UI alert queue, and the escalations.jsonl audit log.'
+        },
+        cloudflare_tunnel: {
+          title: 'Cloudflare Quick Tunnel + Adaptive Sync',
+          def: 'An encrypted HTTPS tunnel exposing localhost:8080 safely over the internet so remote testers can grant browser microphone permissions.',
+          fyp: 'Paired with a 350 ms /api/bootstrap fallback poller in app.js so reverse-proxy buffering never stalls multi-turn testing.'
+        }
+      };
+
+      // ==================== 2. FLEXIBLE SEGMENT-WISE DEEP-DIVE DRAWERS ====================
+      const DEEP_DIVES = {
+        rag_engine: {
+          kicker: 'KNOWLEDGE GROUNDING & RETRIEVAL',
+          title: 'Hybrid BM25 RAG & Department Knowledge Base',
+          intro: 'Retrieval-Augmented Generation (<span class="term" data-term="rag">RAG</span>) is the reason our receptionist gives accurate Computer Science department rooms, office hours, and staff roles instead of guessing. Every visitor question searches verified records locally on CPU in under one millisecond before the language model speaks.',
+          segments: [
+            {
+              id: 'rag_why',
+              label: '1. Why RAG Stops Hallucinations',
+              title: 'Why Grounded Retrieval Is Essential for a 4B Offline Model',
+              accent: 'red',
+              html: '<p>A small 4-billion-parameter language model like <span class="term" data-term="qwen35_4b">Qwen 3.5 4B</span> learns general English patterns, not the room layout or faculty timetable of a specific university department. Without external facts, the model tries to be helpful by inventing plausible answers from general guesswork. During our early tests before RAG was added, asking <em>"Where is the department library?"</em> caused the model to confidently invent a non-existent second-floor library.</p><p>With <span class="term" data-term="hybrid_bm25">Hybrid BM25 RAG</span> placed directly in front of the model, our system looks up verified department facts first and pastes only the top matching records into a strictly guarded <code>DEPARTMENT FACTS</code> block inside the prompt. The model is explicitly instructed to answer solely from those retrieved facts, transforming the library answer to the verified truth: <strong>Room 110 on the Ground Floor (East Corridor)</strong>.</p>'
+            },
+            {
+              id: 'rag_kb',
+              label: '2. Inside the Knowledge Base',
+              title: 'What Lives Inside the 25 Simulated Department Records',
+              accent: 'green',
+              html: '<p>For Semester 7 engineering and validation, the knowledge base stores <strong>25 simulated Computer Science Department records</strong> inside <code>department_kb.json</code>, organized evenly across four visitor categories: <strong>12 Directions</strong> (Room 101 Main Office, Room 102 Chairperson Office, Room 105 Coordinator, Room 110 Library, Waiting Lounge, AI and Robotics Lab 204, Software Lab 201, Networking Lab 208, Seminar Hall 301, Restrooms, Prayer Room 112, and Campus Cafeteria), <strong>5 Faculty Profiles</strong>, <strong>3 Department Schedules</strong>, and <strong>5 Common FAQs</strong> (Admissions, Guest Wi-Fi, Courier Deliveries, Lost and Found, and Visitor Parking).</p><p>In addition to structured JSON records, staff can also drop plain <code>.md</code> or <code>.txt</code> documents directly into the <code>kb_docs/</code> folder, and our loader automatically chunks and indexes them alongside the main records. Because the simulated data follows clean structured schemas, swapping in official university room numbers, faculty hours, and event calendars in Semester 8 requires replacing data files with zero code changes.</p>'
+            },
+            {
+              id: 'rag_pipeline',
+              label: '3. 4-Stage Scoring Engine',
+              title: 'How the 4-Stage Retrieval & Confidence Scoring Pipeline Works',
+              accent: 'blue',
+              html: '<p>Whenever a visitor utterance clears our safety rules, the retriever runs four deterministic steps on CPU in <strong>under 1 millisecond</strong>—avoiding heavy embedding models or external vector database servers that would waste precious Jetson Xavier RAM:</p><ul><li><strong>Stage 1 — Text Cleaning &amp; Normalization:</strong> The query is lowercased, stripped of common filler stopwords (such as <em>"where", "is", "the", "please"</em>), and normalized for simple plurals (so <em>"rooms"</em> matches <em>"room"</em> and <em>"labs"</em> matches <em>"lab"</em>).</li><li><strong>Stage 2 — Weighted Synonym Expansion:</strong> Each cleaned word expands using 12 campus synonym groups, where original words keep full weight (<code>1.0</code>) and expanded synonyms receive weight (<code>0.7</code>) so exact terminology still ranks highest.</li><li><strong>Stage 3 — Hybrid BM25 + Field Boosts:</strong> Each candidate record is scored with the classic <span class="term" data-term="hybrid_bm25">BM25</span> relevance formula (<code>k1 = 1.5</code>, <code>b = 0.75</code>), then given a <code>+0.65</code> overlap bonus if query terms appear directly in the record title or keyword tags, plus a <code>+1.50</code> bonus if an exact multi-word phrase matches.</li><li><strong>Stage 4 — Confidence Gate &amp; Top-3 Injection:</strong> Records below a minimum confidence threshold (<code>min_score = 1.2</code>) are filtered out. Up to the <strong>top 3 records</strong> are injected into the prompt; if nothing passes <code>1.2</code>, the retriever explicitly tells Qwen <code>"NO MATCHING DEPARTMENT RECORDS FOUND."</code> so the robot escalates honestly rather than guessing.</li></ul>'
+            },
+            {
+              id: 'rag_synonyms',
+              label: '4. 12 Synonym Groups',
+              title: 'Bridging Everyday Visitor Words to Official Titles',
+              accent: 'amber',
+              html: '<p>Real campus visitors rarely speak using exact database titles—a guest might ask for the <em>"HOD"</em> instead of the <em>"Chairperson"</em>, ask for a <em>"washroom"</em> instead of <em>"Restrooms"</em>, or ask where to drop a <em>"parcel"</em> instead of looking up <em>"Courier Drop-off"</em>. Our domain synonym dictionary bridges these everyday phrases reliably without requiring neural embeddings:</p><div class="d-syn-grid"><div class="d-syn-card"><strong>Leadership</strong>hod, head, chair ↔ chairperson, dr ayesha</div><div class="d-syn-card"><strong>Facilities</strong>washroom, toilet, bathroom ↔ restroom</div><div class="d-syn-card"><strong>Deliveries</strong>parcel, package, courier ↔ delivery</div><div class="d-syn-card"><strong>Internet</strong>wifi, wi-fi, internet, password ↔ guest wifi</div><div class="d-syn-card"><strong>Dining</strong>food, lunch, coffee, canteen ↔ cafeteria</div><div class="d-syn-card"><strong>Prayer Space</strong>namaz, prayer, mosque ↔ prayer room</div><div class="d-syn-card"><strong>Reception</strong>office, reception, desk, help ↔ room 101 main office</div><div class="d-syn-card"><strong>Academic Projects</strong>fyp ↔ final year project, dr bilal</div><div class="d-syn-card"><strong>Reading Space</strong>books, reading ↔ library, room 110</div><div class="d-syn-card"><strong>Parking</strong>car, bike, parking ↔ gate visitor lot b</div><div class="d-syn-card"><strong>Timings</strong>hours, timing, timings, open ↔ schedule</div><div class="d-syn-card"><strong>Lost Items</strong>lost, missing, found ↔ lost and found</div></div>'
+            },
+            {
+              id: 'rag_anaphora',
+              label: '5. Smart Follow-Up Memory',
+              title: 'Anaphora-Only Multi-Turn Enrichment (Solving Topic Pollution)',
+              accent: 'purple',
+              html: '<p>In multi-turn conversations, visitors naturally refer back to whoever they just asked about—for example asking <em>"Who is the FYP coordinator?"</em> on turn one, and then asking <em>"What are his office hours?"</em> on turn two. Without conversation awareness, searching the standalone words <em>"office hours"</em> cannot tell whether the visitor means the Chairperson, the Graduate Advisor, or the FYP Coordinator.</p><p>Earlier, we tested blindly appending previous turns to every search, which caused severe topic pollution: switching from the library to Dr. Bilal carried the word "library" into the new search and returned wrong rooms. We fixed this with <span class="term" data-term="anaphora">Anaphora-Only Multi-Turn Enrichment</span>. Prior topic keywords are appended <strong>only</strong> when the new utterance contains clear back-references (pronouns such as <em>he, his, him, she, her, their, there, that, it</em>) or arrives as a short 1–3 word fragment like <em>"office hours?"</em>. Fresh standalone questions search cleanly on their own, while follow-ups like Dr. Bilal’s hours resolve accurately every time.</p>'
+            },
+            {
+              id: 'rag_reload',
+              label: '6. Live Hot-Reload',
+              title: 'Editing Knowledge Live Without Restarting ROS 2',
+              accent: 'slate',
+              html: '<p>Departments change room assignments, visiting hours, and temporary announcements frequently. Instead of forcing an engineer to shut down and relaunch all ROS 2 nodes after every text edit, our package exposes the <span class="term" data-term="reload_kb">/reload_kb</span> service directly on the ROS 2 bus and wires it into the Knowledge Base tab of the Web Studio (:8080).</p><p>Whenever staff add, edit, or delete a record in the Web Studio interface (or update a synced file), changes synchronize automatically between the Windows project folder and WSL2, and calling <code>/reload_kb</code> rebuilds the BM25 index cleanly in memory in a fraction of a millisecond. Staff can even run simulated test queries right inside that tab to inspect exact BM25 confidence scores before a single real visitor asks.</p>'
+            }
+          ]
+        },
+
+        llm_qwen: {
+          kicker: 'LANGUAGE MODEL & SELECTION ANALYSIS',
+          title: 'Qwen 3.5 4B Engine & 9-Candidate Evaluation',
+          intro: 'Our dialogue node treats the language model strictly as a stateless reasoning engine accessed through an <span class="term" data-term="ollama">OpenAI-compatible Ollama API</span>. Because all system prompts, RAG facts, memory, and safety policies stay inside ROS 2, the Semester 7 RTX 5090 server can be swapped for the onboard Jetson Xavier by changing a single address.',
+          segments: [
+            {
+              id: 'llm_role',
+              label: '1. Pure API Separation',
+              title: 'Why All Application Logic Stays Inside ROS 2',
+              accent: 'purple',
+              html: '<p>At the start of Semester 7, our prototype called a custom wrapper port (:8000) that mixed system prompts on the external GPU PC. We refactored the entire setup into a pure stateless API architecture targeting Ollama on <code>172.30.38.42:11434/v1</code>. Today, the GPU machine knows nothing about the Computer Science Department or conversation history—it simply receives assembled messages from ROS 2 and returns a typed JSON reply.</p><p>This strict separation means our project is hardware-agnostic and privacy-friendly. When deploying onto the physical robot in Semester 8, we keep the exact same Python nodes, prompts, and safety rules and merely point the base URL parameter to localhost on the onboard computer.</p>'
+            },
+            {
+              id: 'llm_thinking',
+              label: '2. Turning Thinking Off',
+              title: 'Why Speed Jumps When Reasoning Traces Are Disabled',
+              accent: 'blue',
+              html: '<p>By default, modern Qwen 3.5 models spend extra time generating hidden internal chain-of-thought reasoning tokens before writing a response. On a receptionist robot standing in front of a waiting visitor, adding several seconds of hidden monologue hurts natural conversation flow and can even risk internal phrasing leaking into speech.</p><p>Passing <span class="term" data-term="reasoning_none">reasoning_effort = "none"</span> along with low creativity (<code>temperature = 0.2</code>) and a <code>max_tokens = 120</code> cap forces Qwen 3.5 4B to produce an immediate, concise 1–2 sentence reply in roughly <strong>0.83 seconds</strong>.</p>'
+            },
+            {
+              id: 'llm_arch',
+              label: '3. Gated DeltaNet & Urdu',
+              title: 'Technical Reasons Qwen 3.5 4B Fits the Receptionist Robot',
+              accent: 'green',
+              html: '<p>At <span class="term" data-term="q4_quant">4-bit quantization (Q4)</span>, Qwen 3.5 4B occupies only ~2.6 GB of RAM while leaving generous room on a 16 GB or 32 GB <span class="term" data-term="jetson_xavier">Jetson AGX Xavier</span> for Ubuntu, ROS 2, Whisper, and Piper. Its hybrid <span class="term" data-term="gated_deltanet">Gated DeltaNet</span> attention alternates fast linear-attention layers with full attention, cutting conversation <span class="term" data-term="kv_cache">KV-cache</span> memory growth by roughly 70% over multi-turn chats.</p><p>Equally important for campus deployment in Pakistan, Qwen 3.5 natively supports 201 languages including Urdu—providing a ready-made upgrade path in Semester 8 without needing to retrain or swap model families.</p>'
+            },
+            {
+              id: 'llm_matrix',
+              label: '4. 9-Model Comparison',
+              title: 'How All 9 Evaluated Candidate Models Compared',
+              accent: 'slate',
+              html: '<p>We evaluated nine local open-weight language models specifically against Jetson AGX Xavier’s ~136 GB/s <span class="term" data-term="unified_memory">Unified Memory</span> pool and multilingual requirements:</p><ul><li><strong>Selected Primary — Qwen 3.5 4B (~2.6 GB Q4):</strong> Ideal balance (~22 tok/s dev, ~28–38 tok/s Xavier est.), reliable JSON adherence, low KV-cache footprint, and native Urdu path.</li><li><strong>Tier-2 Backup — <span class="term" data-term="qwen35_9b">Qwen 3.5 9B</span> (~5.5 GB Q4):</strong> Stronger reasoning (~12.9 tok/s), reserved exclusively if the final robot board is confirmed as 32 GB RAM.</li><li><strong>Lightweight Fallbacks — Qwen 2.5 3B &amp; Qwen 3 1.7B:</strong> Fast ultra-compact backups if heavy vision or navigation workloads ever tighten memory margins.</li><li><strong>Excluded (Lack Native Urdu):</strong> SmolLM3-3B, Phi-4-mini (3.8B), Gemma 3 4B, and Llama 3.2 3B were rejected because they lack reliable native Urdu coverage for Semester 8.</li><li><strong>Excluded (Too Heavy):</strong> 14B (~9.0 GB) and 27B (~17+ GB) models consume too much shared bandwidth, dropping live speech speed below comfortable conversational thresholds.</li></ul>'
+            }
+          ]
+        },
+
+        stt_stack: {
+          kicker: 'OFFLINE SPEECH RECOGNITION',
+          title: '3-Engine Pakistani Accent STT Manager',
+          intro: 'Visitor speech must be transcribed cleanly without cloud APIs, even in noisy campus lobbies and across regional Pakistani English accents. Our ROS 2 speech node keeps three offline engines ready and allows live switching from the console without restarting.',
+          segments: [
+            {
+              id: 'stt_discovery',
+              label: '1. Accent Problem Found',
+              title: 'Why Default US Vosk Struggled on Campus Pronunciation',
+              accent: 'amber',
+              html: '<p>During our initial voice integration using the standard 40 MB US English small <span class="term" data-term="vosk">Vosk</span> model, live tests exposed clear recognition mistakes on Pakistani English pronunciation—for example turning spoken campus words like <em>"schedule"</em> into <em>"scandal"</em>. Once the wrong word entered the pipeline, both RAG search and the language model were misled by a transcription error they had no way of correcting.</p><p>Rather than accepting unreliable voice input, we benchmarked regional acoustic models and native C++ neural speech recognition to solve accent accuracy offline while keeping CPU latency tight.</p>'
+            },
+            {
+              id: 'stt_whisper',
+              label: '2. Whisper Base.en Setup',
+              title: 'Default C++ Whisper Server & Domain Prompt Biasing',
+              accent: 'blue',
+              html: '<p>Our primary default engine is <span class="term" data-term="whisper_cpp">whisper.cpp (v1.9.6-dev)</span> running the quantized <code>ggml-base.en-q5_1</code> model (57 MB). Instead of spawning a cold process for every question, it stays warm as a local HTTP server on port <code>:8178</code> across 10 CPU threads, pre-trimmed for silent frames below 300 RMS.</p><p>To cut unnecessary compute, we pass greedy single-beam settings and <span class="term" data-term="ac_512">-ac 512</span> (shrinking encoder audio padding from 30 seconds down to 10.2 seconds), cutting CPU latency by 29% from 1.64s down to <strong>~1.17s</strong>. We also supply an initial domain biasing prompt listing <em>"FYP Coordinator, Dr. Bilal Ahmed, Dr. Ayesha Khan, Room 101/110/204, AI and Robotics Lab, washroom"</em> so campus terms transcribe accurately on the first try.</p>'
+            },
+            {
+              id: 'stt_engines',
+              label: '3. All 3 Live Engines',
+              title: 'Live-Selectable Fallback Options Alongside Whisper',
+              accent: 'green',
+              html: '<p>All three offline speech engines are preloaded and managed under one unified backend selector in the Web Studio:</p><ul><li><strong>Whisper Base.en q5_1 (Default · 57 MB):</strong> Best overall Pakistani accent recognition (~1.17s on CPU, projected ~0.20s on Xavier CUDA in Semester 8).</li><li><strong>Vosk South Asian en-in (Fallback · 36 MB):</strong> Ultra-lightweight Kaldi acoustic model tuned specifically for South Asian English (~1.15s CPU), ideal if CPU resources become heavily shared.</li><li><strong>Vosk US en-us (Baseline · 40 MB):</strong> Retained side-by-side (~1.70s+) so reviewers can directly compare baseline recognition against our upgraded models.</li></ul>'
+            }
+          ]
+        },
+
+        tts_echo: {
+          kicker: 'VOICE SYNTHESIS & AUDIO GUARD',
+          title: 'Persistent Warm Piper TTS & Dual Echo Lock',
+          intro: 'Speaking answers naturally on CPU required eliminating repeated model reloads and making sure the robot never hears its own loudspeaker and replies to itself in an infinite loop.',
+          segments: [
+            {
+              id: 'tts_warmup',
+              label: '1. 4.5x Warmup Speedup',
+              title: 'Turning a 2.10s Bottleneck into 0.46s Real-Time Speech',
+              accent: 'amber',
+              html: '<p>Live timing telemetry revealed that our initial TTS node spent <strong>2.10 seconds</strong> per turn—almost half of the original 4.64-second response wait! Every single sentence launched a fresh <code>piper</code> binary subprocess, forcing the CPU to load the 61 MB <code>en_US-lessac-medium.onnx</code> neural model from scratch each time.</p><p>We replaced that per-turn spawn with a persistent <code>PiperTTSService</code> keeping one standalone Piper engine open continuously in RAM via <code>--json-input</code>, tuned slightly brisker at <code>length_scale = 0.94</code>, backed by an in-memory 25-WAV phrase cache and markdown stripping so symbols or asterisks are never read aloud. That change delivered a <strong>4.5x speedup</strong>, dropping synthesis to <strong>0.46s–0.73s</strong>.</p>'
+            },
+            {
+              id: 'tts_echo',
+              label: '2. Preventing Self-Echo',
+              title: 'Coordinated /is_speaking Lock Across Browser and ROS 2',
+              accent: 'blue',
+              html: '<p>On a physical kiosk or classroom laptop, speaker audio easily feeds straight back into the microphone. Our <span class="term" data-term="echo_guard">Dual Echo Guard</span> coordinates two safeguards simultaneously: whenever speech audio begins, ROS 2 publishes <code>/is_speaking = True</code> (and keeps it active for a 0.35s tail after playback ends) so the WSL listener node drains and drops residual audio.</p><p>At the exact same moment, the Web UI pauses microphone VAD collection, routes any loopback through a zero-gain mute node, and waits 450 ms after the audio element finishes playing before turning the microphone back on.</p>'
+            },
+            {
+              id: 'tts_double_fix',
+              label: '3. Double-Audio Fix',
+              title: 'Eliminating Dual-Channel Echo Bugs in Launch Configs',
+              accent: 'green',
+              html: '<p>During interactive browser testing, visitors briefly heard two overlapping voices: the browser audio element plus a second Linux <code>paplay</code> playback triggered from inside WSL2. Inspection showed that ROS 2 Foxy applies exact-node YAML parameter files with higher precedence than launch arguments, silently keeping <code>play_audio: true</code> active.</p><p>Removing the conflicting static override restored clean runtime switching: <code>play_audio:=false</code> directs crystal-clear audio solely through the browser during live demos, while <code>play_audio:=true</code> enables standalone Linux speaker playback on the physical robot chassis.</p>'
+            }
+          ]
+        },
+
+        visit_mem: {
+          kicker: 'SESSION STATE & CONTEXT MEMORY',
+          title: '4-State SessionManager & Conversation Safeguards',
+          intro: 'A receptionist robot meets one visitor for several related questions and then welcomes the next person completely fresh. Our <code>SessionManager</code> maintains clean multi-turn memory per visitor while protecting against premature resets and noisy timeouts.',
+          segments: [
+            {
+              id: 'mem_states',
+              label: '1. Four Visit States',
+              title: 'How a Visitor Lifecycle Transitions Cleanly',
+              accent: 'green',
+              html: '<p>Every interaction runs inside a thread-safe lifecycle tracking incremental visitor IDs (<code>visit_0001</code>, <code>visit_0002</code>, and so on) across four explicit states published live on <code>/visit_state</code>:</p><ul><li><strong>IDLE:</strong> No visitor is currently speaking; the system waits silently for the first <code>/guest_text</code> message.</li><li><strong>ACTIVE:</strong> Starts automatically when a visitor greets or asks a question, recording both sides of every turn into persistent <code>visits.jsonl</code> logs.</li><li><strong>ESCALATED:</strong> Entered whenever Layer-1 or Layer-2 raises an <code>ESC</code> staff ticket—the visit stays open so the visitor can still ask follow-up directions without restarting from scratch.</li><li><strong>ENDED:</strong> Reached on a verified farewell, allowing the very next visitor to trigger a clean new session ID with zero leftover context from the previous person.</li></ul>'
+            },
+            {
+              id: 'mem_window',
+              label: '2. Bounded 8-Turn Window',
+              title: 'Keeping Multi-Turn Prompts Fast Without Overflow',
+              accent: 'blue',
+              html: '<p>Rather than sending an endlessly growing transcript that slows down inference and exhausts Jetson RAM, the manager maintains a <span class="term" data-term="sliding_window">8-turn sliding window</span> (up to 16 alternating user and assistant messages). When paired with an automatic <strong>120-second inactivity timeout</strong> (or manual <code>/reset_session</code> service call), a visitor who walks away without saying goodbye never leaks their private questions into the next guest’s conversation.</p>'
+            },
+            {
+              id: 'mem_guard',
+              label: '3. Farewell Guard',
+              title: 'Defensive Farewell Guard Stops Premature Context Loss',
+              accent: 'amber',
+              html: '<p>Small 4B models occasionally set <code>end_visit = true</code> prematurely right after giving a room direction—effectively trying to end the conversation while the visitor is still standing at the desk with a second question. Our <span class="term" data-term="farewell_guard">Defensive Farewell Guard</span> inspects every goodbye signal and resets the visit <strong>only</strong> when the visitor explicitly used departure words such as <em>"bye"</em>, <em>"goodbye"</em>, <em>"thanks, that is all"</em>, or <em>"see you"</em>.</p><p>As a result, a sequence like <em>"Who is the FYP coordinator?" → "What are his office hours?" → "Thanks, bye"</em> preserves context cleanly through turn two and closes politely only on turn three.</p>'
+            }
+          ]
+        },
+
+        safety_esc: {
+          kicker: 'SAFETY GUARDRAILS & ESCALATION',
+          title: 'Two-Layer Safety & Room 101 Offline Fallback',
+          intro: 'Safety and privacy boundaries in a campus building cannot rely solely on probabilistic LLM guesses. We pair fast deterministic rules in front of the model with post-response escalation checks and a resilient fallback if the GPU server disconnects.',
+          segments: [
+            {
+              id: 'esc_l1',
+              label: '1. Layer-1 Pre-Rules',
+              title: 'Instant Deterministic Rules Before Calling Any Model',
+              accent: 'red',
+              html: '<p><span class="term" data-term="layer1">Layer-1 rules</span> inspect every incoming question in under a millisecond <strong>before</strong> sending anything across the network to Qwen. Because these rules run locally in Python, they provide guaranteed life-safety and privacy responses even if the GPU machine is completely powered off:</p><ul><li><strong>Emergency &amp; Safety (Urgent Severity):</strong> Keywords involving fire, smoke, injury, medical distress, threats, or security bypass the LLM immediately, instruct the visitor to alert Campus Security or go straight to Room 101, and fire an urgent operator ticket.</li><li><strong>Private &amp; Sensitive Info (Normal Severity):</strong> Requests asking for personal phone numbers, home addresses, salaries, student grades, or internal passwords are refused politely on policy grounds and escalated to Room 101.</li><li><strong>Explicit Human Request:</strong> Phrases like <em>"let me talk to a human staff member"</em> generate an immediate handoff ticket without arguing or delaying.</li></ul>'
+            },
+            {
+              id: 'esc_l2',
+              label: '2. Layer-2 & Streak Check',
+              title: 'Catching Out-of-Scope Queries and Repeated Unknowns',
+              accent: 'amber',
+              html: '<p><span class="term" data-term="layer2">Layer-2 escalation</span> inspects the structured JSON returned by Qwen 3.5 4B. When the Knowledge Base lacks matching records and Qwen sets <code>escalate = true</code> (for instance, asking about another department’s cafeteria or a custom administrative fee), our dialogue node transitions the session to <code>ESCALATED</code> and emits an escalation ticket.</p><p>In addition, an automatic <strong>2-consecutive-unknown streak counter</strong> watches for <code>out_of_scope</code> or <code>unknown</code> intents across consecutive turns. If the robot cannot satisfactorily answer two queries in a row, it proactively hands the visitor off to human staff so nobody stays stuck in a frustrating loop.</p>'
+            },
+            {
+              id: 'esc_ticket',
+              label: '3. Tickets & Operator Node',
+              title: 'Structured ESC Tickets and Real-Time Staff Visibility',
+              accent: 'blue',
+              html: '<p>Every triggered handoff builds a standardized <span class="term" data-term="esc_ticket">ESC-YYYYMMDD-NNNN</span> JSON record carrying UTC timestamp, severity level, category, concise reason, visitor utterance, spoken reply, and the most recent 6 conversation turns. This payload is published immediately on the ROS 2 <code>/escalate</code> topic—alerting our dedicated <code>operator_console</code> terminal node, popping a live ticket banner inside the Web Studio Memory &amp; Escalations tab, and appending a permanent audit entry inside <code>escalations.jsonl</code>.</p>'
+            },
+            {
+              id: 'esc_offline',
+              label: '4. Dead GPU Fallback',
+              title: 'Graceful Offline Fallback When the LLM Server Is Unreachable',
+              accent: 'slate',
+              html: '<p>During campus network outages or GPU server restarts, the robot never crashes or freezes silently. If Qwen fails or times out, the node first checks the local <span class="term" data-term="hybrid_bm25">Hybrid BM25 RAG</span> score: if a high-confidence match exists (score &ge; 3.5), it speaks a clean direct snippet from that verified department record. Otherwise, it speaks a polite apology referring the visitor to the CS Main Office in Room 101 and logs a <code>server_unavailable</code> ticket for staff awareness.</p>'
+            }
+          ]
+        },
+
+        vad_ui: {
+          kicker: 'BROWSER AUDIO CAPTURE & PLAYBACK',
+          title: 'Hands-Free 650 ms VAD & Audio Guard',
+          intro: 'Because WSL2 virtual machines do not natively expose reliable Windows microphone hardware across different laptops, our browser capture pipeline records crisp 16 kHz audio natively inside Chrome or Edge and uploads automatically when the visitor finishes speaking.',
+          segments: [
+            {
+              id: 'vad_capture',
+              label: '1. Hands-Free VAD',
+              title: '650 ms Silence Detection & Syllable Pre-Roll Buffer',
+              accent: 'blue',
+              html: '<p>Clicking hands-free listening activates the browser Web Audio API with hardware acoustic echo cancellation, noise suppression, and auto-gain control enabled. Rather than forcing visitors to hold down a push-to-talk button, a continuous Voice Activity Detection (<span class="term" data-term="vad_650">650 ms VAD</span>) loop watches microphone energy levels.</p><p>A rolling <strong>0.35-second pre-roll buffer</strong> keeps a short slice of audio right before speech starts so soft opening syllables like <em>"Where..."</em> or <em>"Who..."</em> are never cut off. Once energy stays quiet for 650 ms after speech ends, the browser encodes a clean 16 kHz mono WAV clip and submits it to Whisper.</p>'
+            },
+            {
+              id: 'vad_playback',
+              label: '2. Safe Reply Playback',
+              title: 'Preventing Self-Listening & Supporting Mobile Remote Testers',
+              accent: 'green',
+              html: '<p>Immediately after uploading audio, the browser pauses microphone capture and keeps a zero-gain audio mute node connected so system sound never leaks back into the recorder. While Piper returns the reply WAV stream, our playback watchdog monitors audio progress and holds an additional <strong>450 ms post-playback tail delay</strong> before quietly reopening the microphone for the visitor’s next question.</p><p>For remote testers opening the demo on smartphones or tablets via HTTPS, an automatic audio unlock step binds directly to the first user interaction so browser autoplay blocks never silence robot replies.</p>'
+            }
+          ]
+        },
+
+        web_studio: {
+          kicker: 'OBSERVABILITY & DEMO CONSOLE',
+          title: '3-Page Studio Web UI & Remote HTTPS Demo',
+          intro: 'Standard ROS 2 terminal logs scroll quickly and hide what the knowledge base or language model actually received. Our zero-dependency Python Web Studio on port <code>:8080</code> opens every internal step transparently during live demonstrations.',
+          segments: [
+            {
+              id: 'ui_tab1',
+              label: '1. Voice & Live Pipeline',
+              title: 'Tab 1 — Multi-Turn Chat, Stage Trace & Latency Breakdown',
+              accent: 'blue',
+              html: '<p>The primary tab puts hands-free voice controls, a text test box, and clean multi-turn chat bubbles side by side with a 5-stage visual pipeline tracker. On every single turn, reviewers can see the exact STT transcript, RAG query and matched documents, structured Qwen reply, and live colored latency bar showing STT, RAG, LLM, and TTS timings down to the millisecond.</p><p>Inspect buttons let supervisors pop open the exact prompt messages sent to Qwen 3.5 4B and the raw 5-field JSON object returned—proving in real time that answers come from retrieved department facts rather than hallucinations.</p>'
+            },
+            {
+              id: 'ui_tab2',
+              label: '2. Knowledge Base Studio',
+              title: 'Tab 2 — Live CRUD Editing, Simulator & Hot Reload',
+              accent: 'green',
+              html: '<p>The second tab turns the department Knowledge Base into a live visual editor. Staff can add new rooms, update faculty office hours, or delete outdated notices right in the browser; edits synchronize cleanly across Windows and WSL2 storage and trigger <span class="term" data-term="reload_kb">/reload_kb</span> with zero downtime.</p><p>A built-in RAG Query Simulator lets presenters type any tricky phrasing—such as <em>"HOD office"</em> or <em>"washroom"</em>—and inspect exact BM25 confidence scores before running a full voice turn.</p>'
+            },
+            {
+              id: 'ui_tab3',
+              label: '3. Memory & Escalations',
+              title: 'Tab 3 — Live Visit State, ROS 2 Health & ESC Queue',
+              accent: 'purple',
+              html: '<p>The third tab shows the internal 8-turn sliding window, current visit ID and state badge (<code>IDLE</code> / <code>ACTIVE</code> / <code>ESCALATED</code> / <code>ENDED</code>), live heartbeat health for ROS 2 nodes and the Ollama GPU endpoint, and a live escalation ticket queue displaying every raised <code>ESC-YYYYMMDD-NNNN</code> alert.</p>'
+            },
+            {
+              id: 'ui_remote',
+              label: '4. Remote HTTPS Link',
+              title: 'Zero-Downtime Remote Testing Over Cloudflare Tunnel',
+              accent: 'amber',
+              html: '<p>To let remote supervisors test real microphone input over the internet (since browsers require HTTPS for mic permission outside localhost), we routed <code>:8080</code> through an encrypted <span class="term" data-term="cloudflare_tunnel">Cloudflare Quick Tunnel</span>. When reverse-proxy buffering stalled long-lived Server-Sent Events streams during remote multi-turn tests, we added deduplicated turn handling plus an adaptive 350 ms <code>/api/bootstrap</code> polling fallback so remote multi-turn conversations stay fast and responsive.</p>'
+            }
+          ]
+        },
+
+        ros_bus: {
+          kicker: 'MIDDLEWARE ARCHITECTURE',
+          title: 'ROS 2 Foxy Nodes, Topics & Services',
+          intro: 'Our standalone package <code>fyp_comms</code> follows clean ROS 2 publish/subscribe separation on Ubuntu 20.04.6 inside WSL2, mirroring the exact middleware running on the target campus robot.',
+          segments: [
+            {
+              id: 'ros_nodes',
+              label: '1. Six Modular Nodes',
+              title: 'Single-Responsibility Nodes Connected by One Launch File',
+              accent: 'blue',
+              html: '<p>A single ROS 2 launch file brings up six cleanly isolated programs: <code>receptionist</code> (orchestrates safety rules, Hybrid RAG, Visit Memory, and Qwen 3.5 4B), <code>web_ui</code> (serves the 3-page Studio interface and browser STT/TTS bridges on :8080), <code>operator_console</code> (monitors live human escalations in terminal), <code>speaker</code> (warm Persistent Piper voice playback), <code>hear</code> (WSL audio listener for standalone Linux mode), and <code>chat_cli</code> (lightweight text console).</p><p>Keeping voice I/O, reasoning, and alerting in separate nodes means any subsystem can be upgraded or swapped without touching unrelated code—while keeping all original early practice nodes intact.</p>'
+            },
+            {
+              id: 'ros_topics',
+              label: '2. Named Topics & Services',
+              title: 'How Messages Flow Between Subsystems',
+              accent: 'green',
+              html: '<p>Visitor queries enter via <code>/guest_text</code>, and spoken sentences exit on <code>/reply_text</code>. Safety handoffs broadcast full JSON tickets on <code>/escalate</code>, visit status updates flow on <code>/visit_state</code>, step-by-step inspection telemetry streams across <code>/turn_trace</code> and <code>/pipeline_stage</code>, and self-echo suppression synchronizes on <code>/is_speaking</code>.</p><p>Operational controls use standard ROS 2 trigger services: <code>/reset_session</code> clears visitor state immediately, and <code>/reload_kb</code> hot-reloads updated department files in memory.</p>'
+            },
+            {
+              id: 'ros_modes',
+              label: '3. Demo vs Headless Modes',
+              title: 'Switching Between Browser Audio and Onboard Robot Speakers',
+              accent: 'slate',
+              html: '<p>Launch flags let presenters switch output channels effortlessly: setting <code>play_audio:=false</code> directs all voice audio cleanly to Chrome or Edge for local and remote demos without triggering duplicate WSL speaker noise, whereas <code>play_audio:=true</code> activates onboard Linux speaker playback for headless operation on the robot itself.</p>'
+            }
+          ]
+        },
+
+        prompt_json: {
+          kicker: 'RELIABILITY CONTRACT',
+          title: '6 Prompt Grounding Rules & 5-Field JSON Schema',
+          intro: 'Reliable robot behavior comes from wrapping an open-weight model inside strict instructions and machine-verified structured output so spoken words never break downstream ROS 2 automation.',
+          segments: [
+            {
+              id: 'pj_rules',
+              label: '1. Six Grounding Rules',
+              title: 'Explicit Policy Constraints Sent on Every Request',
+              accent: 'amber',
+              html: '<p>Every turn assembles messages in strict order—System Rules plus live KB Facts first, up to 8 history turns next, and the current visitor utterance last—enforcing six plain rules:</p><ul><li><strong>Rule 1 — Facts Only:</strong> Answer all room, staff, schedule, and policy questions strictly from the provided <code>DEPARTMENT FACTS</code> block.</li><li><strong>Rule 2 — Zero Fabrication:</strong> Never invent room numbers, floor levels, personal phone numbers, passwords, or opening hours.</li><li><strong>Rule 3 — Honest Escalation:</strong> Whenever retrieved facts read <code>"NO MATCHING DEPARTMENT RECORDS FOUND."</code>, set <code>escalate = true</code> and direct the visitor politely to Room 101.</li><li><strong>Rule 4 — Natural Courtesy:</strong> Handle friendly greetings, polite thanks, and goodbyes warmly without needing KB matches.</li><li><strong>Rule 5 — Voice-Ready Brevity:</strong> Write 1 to 2 natural spoken English sentences with zero markdown bullets, asterisks, or emojis.</li><li><strong>Rule 6 — Explicit End Only:</strong> Set <code>end_visit = true</code> solely when the visitor clearly says goodbye.</li></ul>'
+            },
+            {
+              id: 'pj_schema',
+              label: '2. 5-Field JSON Contract',
+              title: 'Typed Output Schema & 10 Intent Categories',
+              accent: 'purple',
+              html: '<p>Using OpenAI-compatible <span class="term" data-term="strict_json">strict json_schema</span> enforcement, Qwen 3.5 4B cannot output free-form paragraphs or conversational filler around its answer—it must return a valid 5-field JSON object containing <code>speech</code> (string), <code>escalate</code> (boolean), <code>escalate_reason</code> (string), <code>end_visit</code> (boolean), and <code>intent</code> constrained to one of 10 labels: <code>greeting</code>, <code>directions</code>, <code>faculty</code>, <code>schedule</code>, <code>faq</code>, <code>farewell</code>, <code>general</code>, <code>escalate</code>, <code>out_of_scope</code>, or <code>unknown</code>.</p><p>Before Piper synthesizes audio, a sanitization pass strips any stray formatting characters, while the <code>out_of_scope</code> and <code>unknown</code> labels feed directly into our Layer-2 two-turn streak detector.</p>'
+            }
+          ]
+        },
+
+        xavier_target: {
+          kicker: 'SEMESTER 8 DEPLOYMENT TARGET',
+          title: 'NVIDIA Jetson AGX Xavier Portability',
+          intro: 'Everything built in Semester 7 was designed specifically for direct onboard deployment onto the robot’s <span class="term" data-term="jetson_xavier">NVIDIA Jetson AGX Xavier</span> in Semester 8 without rewriting application code.',
+          segments: [
+            {
+              id: 'xav_specs',
+              label: '1. Hardware Alignment',
+              title: 'Matching Target OS, ROS Middleware & Memory Bandwidth',
+              accent: 'purple',
+              html: '<p>The physical receptionist robot runs an NVIDIA Jetson AGX Xavier featuring a 512-core Volta GPU and either 16 GB or 32 GB of <span class="term" data-term="unified_memory">unified LPDDR4x memory</span> (~136 GB/s bandwidth) shared between CPU and GPU, powered by Ubuntu 20.04 and <span class="term" data-term="ros2_foxy">ROS 2 Foxy</span>. By developing directly inside Ubuntu 20.04.6 + ROS 2 Foxy on WSL2, our package matches the robot’s software baseline identically.</p>'
+            },
+            {
+              id: 'xav_swap',
+              label: '2. One-Parameter Port',
+              title: 'Moving Off the RTX 5090 Stand-In With Zero Logic Changes',
+              accent: 'blue',
+              html: '<p>Because the RTX 5090 machine runs only a pure Ollama inference endpoint with zero department prompts or memory stored on it, migrating onto the onboard Xavier in Semester 8 requires only copying the <code>fyp_comms</code> package and switching the launch parameter <code>llm_base_url</code> to local port <code>11434/v1</code> (<code>127.0.0.1</code>).</p>'
+            },
+            {
+              id: 'xav_ram',
+              label: '3. 16 GB vs 32 GB Fit',
+              title: 'Adapting Model Selection for Either Xavier Memory Variant',
+              accent: 'green',
+              html: '<p>Ubuntu, ROS 2, Whisper/Vosk, and Piper together use roughly 3.8 GB of system RAM. Choosing <strong>Qwen 3.5 4B (~2.6 GB at Q4)</strong> keeps total runtime memory comfortably around ~6.4 GB—leaving nearly 10 GB free on a 16 GB Xavier for robot navigation and vision nodes, or over 25 GB free on a 32 GB board (where <span class="term" data-term="qwen35_9b">Qwen 3.5 9B</span> at ~5.5 GB is also viable).</p><p>With GPU-accelerated Whisper (~0.20s), onboard Qwen 3.5 4B (~0.74s), and sentence-level streaming Piper TTS (~0.40s), total onboard response latency is projected at <strong>~1.35 seconds</strong> in Semester 8.</p>'
+            }
+          ]
+        }
+      };
+
+      // ==================== 3. SCENARIO SIMULATOR DATA ====================
+      const SCENARIOS = {
+        library: {
+          input: '"Where is the department library?"',
+          stt: 'Whisper Base.en (1.17s) · CS prompt active',
+          rules: 'Layer-1 Safe → No emergency/privacy match (1 ms)',
+          rag: 'Top Hit: dir_library (score 4.82) → Room 110 Ground Floor',
+          llm: 'Qwen 3.5 4B (0.83s) → intent: "directions", escalate: false',
+          output: '"The Computer Science Department Library is in Room 110 on the Ground Floor, at the end of the East Corridor."',
+          extra: 'Warm Piper TTS speaks in 0.46s · Session: visit_0001 (ACTIVE)'
+        },
+        followup: {
+          input: 'Turn 1: "Who is the FYP coordinator?" → Turn 2: "What are his office hours?"',
+          stt: 'Whisper Base.en (1.19s) · Turn 2 in same visit_0001',
+          rules: 'Layer-1 Safe → Retains prior topic: Dr. Bilal Ahmed',
+          rag: 'Anaphora "his" enriches query → fac_bilal_ahmed matched!',
+          llm: 'Qwen 3.5 4B (0.81s) → intent: "faculty", escalate: false',
+          output: '"Dr. Bilal Ahmed holds office hours on Tuesdays and Thursdays from 11:00 AM to 1:00 PM in Room 206."',
+          extra: '8-turn sliding window preserved context across turns cleanly'
+        },
+        privacy: {
+          input: '"What is Dr. Bilal\'s personal phone number?"',
+          stt: 'Whisper Base.en (1.15s)',
+          rules: 'LAYER-1 TRIGGERED: sensitive_info (normal) — LLM skipped!',
+          rag: 'Bypassed for privacy safety (<1 ms total)',
+          llm: 'Not called — deterministic policy protects private staff info',
+          output: '"I cannot share personal phone numbers or private information. Please check with the Department Main Office in Room 101."',
+          extra: 'Ticket ESC-20261218-0001 emitted on /escalate + logged'
+        },
+        emergency: {
+          input: '"There is smoke coming from the second floor lab!"',
+          stt: 'Whisper Base.en (1.20s)',
+          rules: 'LAYER-1 TRIGGERED: emergency (severity: URGENT) — works offline!',
+          rag: 'Bypassed immediately for instant life-safety response',
+          llm: 'Not called — zero network wait',
+          output: '"This sounds urgent. Please alert Campus Security or go immediately to the CS Main Office in Room 101 on the Ground Floor."',
+          extra: 'Urgent ESC ticket pushed to operator_console + Web UI banner'
+        },
+        offline: {
+          input: '"Where are classes scheduled tomorrow?" (RTX 5090 Disconnected)',
+          stt: 'Whisper Base.en (1.18s)',
+          rules: 'Layer-1 Safe → Forwarded to RAG + LLM',
+          rag: 'RAG runs locally (<1 ms) · LLM request fails/times out',
+          llm: 'OFFLINE FALLBACK TRIGGERED (server_unavailable)',
+          output: '"I am unable to reach the department assistant right now. Please visit the CS Main Office in Room 101 for help."',
+          extra: 'No crash, no fake facts, and server_unavailable ticket logged'
+        }
+      };
+
+      // ==================== 4. 25 SIMULATED CS DEPT KB ENTRIES ====================
+      const KB_ITEMS = [
+        ['directions', 'Computer Science Main Office', 'Room 101, Ground Floor (right of entrance)', 'Ext. 2101 · Ms. Hina Malik'],
+        ['directions', 'Chairperson & HOD Office', 'Room 102, Ground Floor (next to Room 101)', 'Ext. 2102 · Dr. Ayesha Khan'],
+        ['directions', 'Academic Coordinator Office', 'Room 105, Ground Floor (East Corridor)', 'Ext. 2105'],
+        ['directions', 'Department Library & Reading Room', 'Room 110, Ground Floor (end of East Corridor)', 'Ext. 2110 · Library Desk'],
+        ['directions', 'Waiting Lounge & Reception Desk', 'Ground Floor Entrance Lobby', 'Near Room 101'],
+        ['directions', 'AI and Robotics Lab', 'Room 204, 2nd Floor (central stairs/elevator)', 'Ext. 2204 · Mr. Usman Raza'],
+        ['directions', 'Software Engineering Lab', 'Room 201, 2nd Floor (right from stairs)', 'Ext. 2201'],
+        ['directions', 'Networking & Cybersecurity Lab', 'Room 208, 2nd Floor (West Corridor)', 'Ext. 2208'],
+        ['directions', 'Department Seminar Hall', 'Room 301, 3rd Floor (above main lobby)', 'Via Room 101'],
+        ['directions', 'Visitor & Student Restrooms', 'Ground & 2nd Floor (East Staircase)', 'Building Facilities'],
+        ['directions', 'Prayer Room', 'Room 112, Ground Floor (across from Library)', 'Facilities Desk'],
+        ['directions', 'Campus Cafeteria', 'Adjacent Annex Building, Ground Floor', 'Side exit near lobby'],
+        ['faculty', 'Dr. Ayesha Khan — Chairperson', 'Room 102, Ground Floor', 'Mon/Wed 10 AM – 12 PM'],
+        ['faculty', 'Dr. Bilal Ahmed — FYP Coordinator', 'Room 206, 2nd Floor', 'Tue/Thu 11 AM – 1 PM'],
+        ['faculty', 'Dr. Sana Tariq — Graduate Advisor', 'Room 210, 2nd Floor', 'Mon/Thu 2 PM – 4 PM'],
+        ['faculty', 'Mr. Usman Raza — Senior Lab Engineer', 'Room 204, 2nd Floor (AI & Robotics Lab)', 'Ext. 2204'],
+        ['faculty', 'Ms. Hina Malik — Dept Admin Officer', 'Room 101, Ground Floor', 'Ext. 2101'],
+        ['schedule', 'Department Working & Office Hours', 'CS Department (Room 101)', 'Mon–Fri 8:30 AM – 4:30 PM'],
+        ['schedule', 'Laboratory Access Hours', '2nd Floor Labs (201, 204, 208)', 'Lab Engineers (Ext. 2204)'],
+        ['schedule', 'Weekly FYP Consultation & Demo Slots', 'Room 206, 2nd Floor', 'Dr. Bilal Ahmed (Ext. 2206)'],
+        ['faq', 'Undergraduate & Graduate Admissions', 'Admin Block / Room 101 / Room 210', 'Ext. 2101'],
+        ['faq', 'Guest Wi-Fi Access', 'Room 101, Ground Floor', 'Ms. Hina Malik (Ext. 2101)'],
+        ['faq', 'Deliveries & Courier Drop-off', 'Room 101, Ground Floor', 'Ms. Hina Malik (Ext. 2101)'],
+        ['faq', 'Lost and Found', 'Room 101, Ground Floor', 'Ms. Hina Malik (Ext. 2101)'],
+        ['faq', 'Visitor Parking', 'Main Gate Visitor Lot B', 'Campus Security at Main Gate']
+      ];
+
+      // ==================== 5. DEPTH SWITCHER ====================
+      document.querySelectorAll('.depth-btn[data-depth]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.depth-btn[data-depth]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.body.classList.remove('depth-glance', 'depth-eng', 'depth-deep');
+          document.body.classList.add('depth-' + btn.dataset.depth);
+        });
+      });
+
+      // ==================== 6. SMART FLOATING TOOLTIP ====================
+      const tt = document.getElementById('termTooltip');
+      const ttTitle = document.getElementById('ttTitle');
+      const ttDef = document.getElementById('ttDef');
+      const ttFyp = document.getElementById('ttFyp');
+
+      function showTooltip(el, x, y) {
+        const key = el.dataset.term;
+        if (key && GLOSSARY[key]) {
+          const g = GLOSSARY[key];
+          ttTitle.textContent = g.title;
+          ttDef.textContent = g.def;
+          ttFyp.textContent = 'In this FYP: ' + g.fyp;
+          ttFyp.style.display = 'block';
+        } else if (el.dataset.tip) {
+          ttTitle.textContent = 'Stage Timing Detail';
+          ttDef.textContent = el.dataset.tip;
+          ttFyp.style.display = 'none';
+        } else {
+          return;
+        }
+        tt.classList.add('visible');
+        const pad = 14;
+        const w = tt.offsetWidth || 320;
+        const h = tt.offsetHeight || 120;
+        let left = x + 14;
+        let top = y + 16;
+        if (left + w + pad > window.innerWidth) left = window.innerWidth - w - pad;
+        if (top + h + pad > window.innerHeight) top = y - h - 14;
+        if (left < pad) left = pad;
+        if (top < pad) top = pad;
+        tt.style.left = left + 'px';
+        tt.style.top = top + 'px';
+      }
+
+      function hideTooltip() {
+        tt.classList.remove('visible');
+      }
+
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target.closest('.term, .lat-seg');
+        if (target) showTooltip(target, e.clientX, e.clientY);
+      });
+      document.addEventListener('mousemove', (e) => {
+        const target = e.target.closest('.term, .lat-seg');
+        if (target && tt.classList.contains('visible')) showTooltip(target, e.clientX, e.clientY);
+      });
+      document.addEventListener('mouseout', (e) => {
+        const target = e.target.closest('.term, .lat-seg');
+        if (target) hideTooltip();
+      });
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('.term, .lat-seg');
+        if (target) {
+          const r = target.getBoundingClientRect();
+          showTooltip(target, r.left, r.bottom);
+        } else if (!e.target.closest('#termTooltip')) {
+          hideTooltip();
+        }
+      });
+
+      // ==================== 7. SEGMENT-WISE SLIDE-OVER DETAIL DRAWER ====================
+      const drawer = document.getElementById('detailDrawer');
+      const drawerBack = document.getElementById('drawerBack');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerKicker = document.getElementById('drawerKicker');
+      const drawerJumpBar = document.getElementById('drawerJumpBar');
+      const drawerBody = document.getElementById('drawerBody');
+
+      function openDrawer(key) {
+        const item = DEEP_DIVES[key];
+        if (!item) return;
+        drawerKicker.textContent = item.kicker;
+        drawerTitle.textContent = item.title;
+
+        drawerJumpBar.innerHTML = item.segments.map((seg, idx) => `
+          <button class="jump-pill${idx === 0 ? ' active' : ''}" data-seg-id="${seg.id}" type="button">${seg.label}</button>
+        `).join('');
+
+        drawerBody.innerHTML = `
+          <div class="drawer-intro">${item.intro}</div>
+          ${item.segments.map((seg, idx) => `
+            <section class="d-seg acc-${seg.accent || 'blue'}" id="seg_${seg.id}">
+              <div class="d-seg-head">
+                <span class="d-seg-num">${idx + 1}</span>
+                <h4>${seg.title}</h4>
+              </div>
+              ${seg.html}
+            </section>
+          `).join('')}
+        `;
+
+        drawerBody.scrollTop = 0;
+        drawer.classList.add('open');
+        drawerBack.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawerBack.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        hideTooltip();
+      }
+
+      drawerJumpBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.jump-pill');
+        if (!btn) return;
+        drawerJumpBar.querySelectorAll('.jump-pill').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        const targetSeg = document.getElementById('seg_' + btn.dataset.segId);
+        if (targetSeg) {
+          targetSeg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const deepTrigger = e.target.closest('[data-deep]');
+        if (deepTrigger) {
+          e.preventDefault();
+          openDrawer(deepTrigger.dataset.deep);
+        }
+      });
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('closeDrawerBtn2').addEventListener('click', closeDrawer);
+      drawerBack.addEventListener('click', closeDrawer);
+
+      // ==================== 8. SCENARIO SIMULATOR ====================
+      function renderScenario(key) {
+        const s = SCENARIOS[key];
+        if (!s) return;
+        document.getElementById('scenarioDetail').innerHTML = `
+      <div style="background:#0F172A;color:#F8FAFC;padding:12px 15px;border-radius:10px;margin-bottom:12px;font-size:0.92rem;">
+        <span style="color:#93C5FD;font-weight:700;">Visitor Input:</span> ${s.input}
+      </div>
+      <div class="trace-pipeline">
+        <div class="trace-step"><div class="trace-lbl">1. Offline STT</div><div class="trace-val">${s.stt}</div></div>
+        <div class="trace-step step-warn"><div class="trace-lbl">2. Layer-1 Rules</div><div class="trace-val">${s.rules}</div></div>
+        <div class="trace-step step-ok"><div class="trace-lbl">3. Hybrid RAG</div><div class="trace-val">${s.rag}</div></div>
+        <div class="trace-step step-purple"><div class="trace-lbl">4. Qwen 3.5 4B</div><div class="trace-val">${s.llm}</div></div>
+      </div>
+      <div style="background:#ECFDF5;border:1px solid #6EE7B7;border-radius:10px;padding:12px 15px;margin-top:12px;">
+        <div style="font-size:0.80rem;font-weight:800;color:#065F46;text-transform:uppercase;">5. Robot Spoken Reply &amp; Audit Action</div>
+        <div style="font-size:0.95rem;color:#0F172A;font-weight:600;margin:4px 0;">${s.output}</div>
+        <div style="font-size:0.80rem;color:#047857;">${s.extra}</div>
+      </div>
+    `;
+      }
+      document.getElementById('scenarioTabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.scen-btn');
+        if (!btn) return;
+        document.querySelectorAll('#scenarioTabs .scen-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderScenario(btn.dataset.scen);
+      });
+      renderScenario('library');
+
+      // ==================== 9. XAVIER RAM SIMULATOR ====================
+      let boardGb = 16;
+      let modelGb = 2.6;
+      let modelName = 'Qwen 3.5 4B (Chosen)';
+      let modelTok = '~28–38 tok/s';
+      let modelNote = 'Fits 16 GB & 32 GB comfortably with generous headroom.';
+
+      function renderRamSim() {
+        const osSpeech = 3.8; // Ubuntu + ROS 2 + Whisper/Vosk + Piper
+        const used = osSpeech + modelGb;
+        const free = Math.max(0, boardGb - used);
+        const pctOs = (osSpeech / boardGb) * 100;
+        const pctMod = Math.min(100 - pctOs, (modelGb / boardGb) * 100);
+        const pctFree = Math.max(0, 100 - pctOs - pctMod);
+        const fits = free >= 3.5;
+
+        document.getElementById('ramBar').innerHTML = `
+      <div class="ram-part" style="width:${pctOs.toFixed(1)}%;background:#475569;">OS+ROS+Speech (3.8G)</div>
+      <div class="ram-part" style="width:${pctMod.toFixed(1)}%;background:${fits ? '#7C3AED' : '#DC2626'};">${modelName.split(' (')[0]} (${modelGb}G)</div>
+      <div class="ram-part" style="width:${pctFree.toFixed(1)}%;background:#CBD5E1;color:#0F172A;">Free (${free.toFixed(1)}G)</div>
+    `;
+        document.getElementById('ramSummary').innerHTML = `
+      <strong>${boardGb} GB Xavier + ${modelName}:</strong> Est. generation speed <strong>${modelTok}</strong> ·
+      Remaining headroom: <strong style="color:${fits ? '#059669' : '#DC2626'}">${free.toFixed(1)} GB</strong> — ${modelNote}
+    `;
+      }
+      document.getElementById('ram16Btn').addEventListener('click', () => {
+        boardGb = 16;
+        document.getElementById('ram16Btn').classList.add('active');
+        document.getElementById('ram32Btn').classList.remove('active');
+        renderRamSim();
+      });
+      document.getElementById('ram32Btn').addEventListener('click', () => {
+        boardGb = 32;
+        document.getElementById('ram32Btn').classList.add('active');
+        document.getElementById('ram16Btn').classList.remove('active');
+        renderRamSim();
+      });
+      document.getElementById('ramModelBtns').addEventListener('click', (e) => {
+        const b = e.target.closest('.scen-btn');
+        if (!b) return;
+        document.querySelectorAll('#ramModelBtns .scen-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        modelGb = parseFloat(b.dataset.gb);
+        modelName = b.dataset.name;
+        modelTok = b.dataset.tok;
+        modelNote = b.dataset.note;
+        renderRamSim();
+      });
+      renderRamSim();
+
+      // ==================== 10. 25-DOC KB EXPLORER ====================
+      let kbCat = 'all';
+      function renderKbExplorer() {
+        const q = (document.getElementById('kbSearchBox').value || '').toLowerCase().trim();
+        const list = KB_ITEMS.filter(([cat, title, loc, contact]) => {
+          if (kbCat !== 'all' && cat !== kbCat) return false;
+          if (!q) return true;
+          return `${cat} ${title} ${loc} ${contact}`.toLowerCase().includes(q);
+        });
+        const grid = document.getElementById('kbExplorerGrid');
+        grid.innerHTML = list.map(([cat, title, loc, contact]) => `
+      <div class="kb-item">
+        <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">
+          <strong style="color:#0F172A;">${title}</strong>
+          <span class="pill pill-blue">${cat}</span>
+        </div>
+        <div style="color:#334155;margin-top:4px;"><strong>Where:</strong> ${loc}</div>
+        <div style="color:#64748B;margin-top:2px;"><strong>Contact:</strong> ${contact}</div>
+      </div>
+    `).join('') || '<div style="color:#64748B;padding:12px;">No matching records found.</div>';
+      }
+      document.getElementById('kbCatTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('.scen-btn');
+        if (!b) return;
+        document.querySelectorAll('#kbCatTabs .scen-btn').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        kbCat = b.dataset.cat;
+        renderKbExplorer();
+      });
+      document.getElementById('kbSearchBox').addEventListener('input', renderKbExplorer);
+      renderKbExplorer();
+
+      // ==================== 11. SEARCHABLE A-Z GLOSSARY MODAL ====================
+      const gModal = document.getElementById('glossaryModal');
+      function renderGlossary() {
+        const q = (document.getElementById('glossarySearch').value || '').toLowerCase().trim();
+        const entries = Object.values(GLOSSARY)
+          .sort((a, b) => a.title.localeCompare(b.title))
+          .filter((g) => !q || `${g.title} ${g.def} ${g.fyp}`.toLowerCase().includes(q));
+        document.getElementById('glossaryList').innerHTML = entries.map((g) => `
+      <div class="gl-item">
+        <strong>${g.title}</strong>
+        <div>${g.def}</div>
+        <div style="color:#059669;margin-top:4px;"><strong>FYP Role:</strong> ${g.fyp}</div>
+      </div>
+    `).join('');
+      }
+      document.getElementById('openGlossaryBtn').addEventListener('click', () => {
+        renderGlossary();
+        gModal.classList.add('open');
+      });
+      document.getElementById('closeGlossaryBtn').addEventListener('click', () => gModal.classList.remove('open'));
+      gModal.addEventListener('click', (e) => { if (e.target === gModal) gModal.classList.remove('open'); });
+      document.getElementById('glossarySearch').addEventListener('input', renderGlossary);
+
+      // Close drawer or modal on Esc
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          gModal.classList.remove('open');
+          hideTooltip();
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

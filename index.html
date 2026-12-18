@@ -190,10 +190,52 @@
       line-height: 1;
     }
 
-    .landing-hint {
-      font-size: 0.84rem;
-      color: #94A3B8;
-      max-width: 500px;
+    .landing-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .landing-tip-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      backdrop-filter: blur(8px);
+    }
+
+    .landing-tip-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.90rem;
+      font-weight: 800;
+      color: #93C5FD;
+      margin-bottom: 5px;
+    }
+
+    .landing-tip-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.35);
+      border: 1px solid rgba(147, 197, 253, 0.6);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .landing-tip-body {
+      font-size: 0.82rem;
+      color: #CBD5E1;
+      line-height: 1.5;
     }
 
     /* Global Depth Visibility Controls */
@@ -1271,6 +1313,393 @@
       margin-top: 3px;
     }
 
+    /* Floating Comments Button */
+    .fab-comments {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(147, 197, 253, 0.55);
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .fab-comments:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.36);
+    }
+
+    .fab-badge {
+      background: #3B82F6;
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Right-Click Context Comment Popover */
+    .comment-popover {
+      position: fixed;
+      z-index: 260;
+      width: min(370px, calc(100vw - 24px));
+      background: #FFFFFF;
+      border: 1.5px solid var(--blue);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.32);
+      display: none;
+    }
+
+    .comment-popover.open {
+      display: block;
+    }
+
+    .cp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cp-kicker {
+      font-size: 0.70rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+    }
+
+    .cp-target {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .cp-quote {
+      background: #F8FAFC;
+      border-left: 3px solid var(--blue-bd);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.77rem;
+      color: var(--slate);
+      margin-bottom: 9px;
+      max-height: 54px;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    .tag-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .tag-pill {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tag-pill.active[data-tag="Suggestion"] {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: var(--blue-bd);
+    }
+
+    .tag-pill.active[data-tag="Question"] {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border-color: var(--purple-bd);
+    }
+
+    .tag-pill.active[data-tag="Change Needed"] {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: var(--amber-bd);
+    }
+
+    .tag-pill.active[data-tag="Approved"] {
+      background: var(--green-bg);
+      color: var(--green);
+      border-color: var(--green-bd);
+    }
+
+    .tag-pill.active[data-tag="all"] {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .c-input,
+    .c-textarea,
+    .c-select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      color: var(--navy);
+      background: #FFFFFF;
+    }
+
+    .c-input:focus,
+    .c-textarea:focus,
+    .c-select:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .c-textarea {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.48;
+    }
+
+    .cp-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.80rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1D4ED8;
+    }
+
+    /* Dedicated Comments Panel Drawer */
+    .comments-back {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 138;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .comments-back.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .comments-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(540px, 96vw);
+      background: #FFFFFF;
+      z-index: 140;
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.26);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .comments-drawer.open {
+      transform: translateX(0);
+    }
+
+    .comments-add-box {
+      padding: 12px 18px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comments-filter-bar {
+      padding: 9px 18px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .comments-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 18px;
+      background: #F8FAFC;
+    }
+
+    .comment-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .comment-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .comment-loc {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .comment-meta {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .comment-text {
+      font-size: 0.87rem;
+      color: var(--slate);
+      line-height: 1.55;
+      margin: 6px 0 8px;
+      white-space: pre-wrap;
+    }
+
+    .comment-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: var(--blue-bd);
+    }
+
+    .mini-btn.danger:hover {
+      background: var(--red-bg);
+      color: var(--red);
+      border-color: var(--red-bd);
+    }
+
+    .comments-share-foot {
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 12px 18px;
+    }
+
+    .share-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+
+    .share-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .shared-banner {
+      background: var(--green-bg);
+      border: 1px solid var(--green-bd);
+      color: #065F46;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      margin-bottom: 11px;
+    }
+
+    .comment-flash {
+      animation: commentFlash 2.2s ease;
+    }
+
+    @keyframes commentFlash {
+      0%, 35% {
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.48), 0 10px 26px rgba(37, 99, 235, 0.25);
+        outline: 2px solid var(--blue);
+      }
+
+      100% {
+        box-shadow: var(--shadow);
+        outline: none;
+      }
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 320;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid #475569;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media print {
       .landing-gate,
       .topbar,
@@ -1278,6 +1707,11 @@
       .deep-btn,
       .drawer,
       .drawer-backdrop,
+      .comments-drawer,
+      .comments-back,
+      .comment-popover,
+      .fab-comments,
+      .toast-bar,
       .modal-back,
       .tooltip-pop {
         display: none !important;
@@ -1317,8 +1751,19 @@
         <span class="explore-btn-arrow" aria-hidden="true">→</span>
       </button>
     </div>
-    <div class="landing-hint">
-      Inside, hover any dotted blue term for a plain-English definition, click any architecture block for a complete segment-by-segment explanation, and switch depth anytime.
+    <div class="landing-tips-grid" aria-label="How to use this showcase">
+      <div class="landing-tip-card">
+        <div class="landing-tip-head"><span class="landing-tip-num">1</span>Click to Expand Deep Dives</div>
+        <div class="landing-tip-body">
+          Click any architecture block or <strong>Go Deep →</strong> button to open a segment-by-segment side panel, and hover dotted blue terms for plain-English definitions.
+        </div>
+      </div>
+      <div class="landing-tip-card">
+        <div class="landing-tip-head"><span class="landing-tip-num">2</span>Right-Click Anything to Comment</div>
+        <div class="landing-tip-body">
+          Right-click any diagram, card, sentence, or side-panel section to record feedback—or open the <strong>Comments Panel</strong> anytime to review, jump back, and share all saved notes.
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1345,6 +1790,7 @@
           <button class="depth-btn active" data-depth="eng" title="Balanced engineering overview">Engineering</button>
           <button class="depth-btn" data-depth="deep" title="Timeline, Xavier simulator &amp; 25-doc KB">Full Deep Dive</button>
         </div>
+        <button class="icon-btn" id="openCommentsBtn" style="border-color:var(--blue-bd);background:var(--blue-bg);color:var(--blue);font-weight:700;">Comments (<span id="topCommentCount">0</span>)</button>
         <button class="icon-btn" id="openGlossaryBtn">A–Z Terms</button>
         <button class="icon-btn" id="replayIntroBtn" title="Return to welcome screen">Intro</button>
         <button class="icon-btn" onclick="window.print()">Print / PDF</button>
@@ -1394,8 +1840,7 @@
 
     <div class="guide-strip">
       <div>
-        <strong>How to Explore:</strong> Use the top switcher (<strong>60s Glance / Engineering / Full Deep Dive</strong>) to control detail globally.
-        <strong>Hover</strong> (or tap) any <span class="term" data-term="rag">dotted blue term</span> for an instant plain-English definition, or click any diagram block / <strong>Go Deep →</strong> button to open a full segment-by-segment side panel.
+        <strong>How to Explore &amp; Comment:</strong> Switch detail depth at the top, <strong>hover</strong> any <span class="term" data-term="rag">dotted blue term</span> for plain-English definitions, click any diagram block / <strong>Go Deep →</strong> for segment-by-segment details, and <strong>right-click anywhere</strong> on any item or side-panel section to record a comment.
       </div>
       <span class="pill pill-ok">Zero Code Shown · Plain English Explanations</span>
     </div>
@@ -2025,6 +2470,106 @@
       <div class="modal-list" id="glossaryList"></div>
     </div>
   </div>
+
+  <!-- Floating Quick Comments Button -->
+  <button class="fab-comments" id="fabCommentsBtn" type="button" title="Open recorded comments and share with student">
+    <span>💬 Comments</span>
+    <span class="fab-badge" id="fabCommentCount">0</span>
+  </button>
+
+  <!-- Right-Click Comment Popover -->
+  <div class="comment-popover" id="commentPopover" role="dialog" aria-label="Add comment on selected item">
+    <div class="cp-head">
+      <div>
+        <div class="cp-kicker">Right-Click Review Note</div>
+        <div class="cp-target" id="cpTargetLabel">Selected Section</div>
+      </div>
+      <button class="mini-btn" id="cpCloseBtn" type="button">×</button>
+    </div>
+    <div class="cp-quote" id="cpQuote"></div>
+    <div class="tag-pills" id="cpTagPills">
+      <button class="tag-pill active" data-tag="Suggestion" type="button">Suggestion</button>
+      <button class="tag-pill" data-tag="Question" type="button">Question</button>
+      <button class="tag-pill" data-tag="Change Needed" type="button">Change Needed</button>
+      <button class="tag-pill" data-tag="Approved" type="button">Approved</button>
+    </div>
+    <input class="c-input" id="cpReviewerInput" type="text" placeholder="Your name (optional, e.g. Supervisor)" style="margin-bottom:7px;" />
+    <textarea class="c-textarea" id="cpCommentInput" placeholder="Write your comment or feedback... (Ctrl+Enter to save)"></textarea>
+    <div class="cp-actions">
+      <button class="mini-btn" id="cpCancelBtn" type="button">Cancel</button>
+      <button class="btn-primary" id="cpSaveBtn" type="button">Save Comment</button>
+    </div>
+  </div>
+
+  <!-- Dedicated Comments Panel Drawer -->
+  <div class="comments-back" id="commentsBack"></div>
+  <aside class="comments-drawer" id="commentsDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker">SUPERVISOR FEEDBACK &amp; EXPORT</div>
+        <h3 class="drawer-title">Comments &amp; Review Notes (<span id="drawerCommentCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close" id="closeCommentsBtn" type="button">× Close</button>
+    </div>
+
+    <div class="comments-add-box">
+      <div style="font-size:0.77rem;font-weight:800;color:var(--navy);margin-bottom:7px;">
+        Add a Comment Directly (or Right-Click Anywhere on the Page)
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px;">
+        <select class="c-select" id="panelSectionSelect">
+          <option value="general">General / Overall Project</option>
+          <option value="arch">01 · System Architecture</option>
+          <option value="sim">02 · Turn Simulator</option>
+          <option value="goals">03 · Capabilities &amp; Journey</option>
+          <option value="models">04 · Models &amp; Speech</option>
+          <option value="latency">05 · Latency (-47%)</option>
+          <option value="safety">06 · Safety, RAG &amp; KB</option>
+          <option value="verify">07 · Verification Summary</option>
+          <option value="sem8">07 · Sem 7 &amp; 8 Goals</option>
+        </select>
+        <input class="c-input" id="panelReviewerInput" type="text" placeholder="Reviewer name (optional)" />
+      </div>
+      <div class="tag-pills" id="panelTagPills" style="margin-bottom:7px;">
+        <button class="tag-pill active" data-tag="Suggestion" type="button">Suggestion</button>
+        <button class="tag-pill" data-tag="Question" type="button">Question</button>
+        <button class="tag-pill" data-tag="Change Needed" type="button">Change Needed</button>
+        <button class="tag-pill" data-tag="Approved" type="button">Approved</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:flex-end;">
+        <textarea class="c-textarea" id="panelCommentInput" placeholder="Write a note here..." style="min-height:58px;"></textarea>
+        <button class="btn-primary" id="panelAddBtn" type="button" style="white-space:nowrap;">+ Add</button>
+      </div>
+    </div>
+
+    <div class="comments-filter-bar">
+      <div class="tag-pills" id="panelFilterPills" style="margin-bottom:0;">
+        <button class="tag-pill active" data-tag="all" type="button">All</button>
+        <button class="tag-pill" data-tag="Suggestion" type="button">Suggestion</button>
+        <button class="tag-pill" data-tag="Question" type="button">Question</button>
+        <button class="tag-pill" data-tag="Change Needed" type="button">Change Needed</button>
+        <button class="tag-pill" data-tag="Approved" type="button">Approved</button>
+      </div>
+      <button class="mini-btn danger" id="clearAllCommentsBtn" type="button" title="Clear all saved comments from this browser">Clear All</button>
+    </div>
+
+    <div class="comments-list" id="commentsList"></div>
+
+    <div class="comments-share-foot">
+      <div class="share-title">Save Locally Automatically · Send Comments Back to Aftab:</div>
+      <div class="share-btn-row">
+        <button class="btn-primary" id="copySummaryBtn" type="button">Copy for WhatsApp / Chat</button>
+        <button class="mini-btn" id="copyReviewLinkBtn" type="button">Copy Shareable Review Link</button>
+        <button class="mini-btn" id="emailCommentsBtn" type="button">Email Aftab</button>
+        <button class="mini-btn" id="exportTxtBtn" type="button">Export .txt</button>
+        <button class="mini-btn" id="exportJsonBtn" type="button">Export .json</button>
+        <button class="mini-btn" id="importJsonBtn" type="button">Import .json</button>
+        <input id="importCommentsFile" type="file" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
@@ -2703,10 +3248,12 @@
       const drawerKicker = document.getElementById('drawerKicker');
       const drawerJumpBar = document.getElementById('drawerJumpBar');
       const drawerBody = document.getElementById('drawerBody');
+      let activeDrawerKey = null;
 
       function openDrawer(key) {
         const item = DEEP_DIVES[key];
         if (!item) return;
+        activeDrawerKey = key;
         drawerKicker.textContent = item.kicker;
         drawerTitle.textContent = item.title;
 
@@ -2898,9 +3445,639 @@
       gModal.addEventListener('click', (e) => { if (e.target === gModal) gModal.classList.remove('open'); });
       document.getElementById('glossarySearch').addEventListener('input', renderGlossary);
 
-      // Close drawer or modal on Esc
+      // ==================== 12. RIGHT-CLICK COMMENTS & PANEL ====================
+      const STORAGE_KEY = 'fyp_sem7_supervisor_comments_v1';
+      const NAME_KEY = 'fyp_sem7_reviewer_name';
+      const toastBar = document.getElementById('toastBar');
+      const commentPopover = document.getElementById('commentPopover');
+      const cpTargetLabel = document.getElementById('cpTargetLabel');
+      const cpQuote = document.getElementById('cpQuote');
+      const cpReviewerInput = document.getElementById('cpReviewerInput');
+      const cpCommentInput = document.getElementById('cpCommentInput');
+      const commentsDrawer = document.getElementById('commentsDrawer');
+      const commentsBack = document.getElementById('commentsBack');
+      const commentsList = document.getElementById('commentsList');
+      const panelSectionSelect = document.getElementById('panelSectionSelect');
+      const panelReviewerInput = document.getElementById('panelReviewerInput');
+      const panelCommentInput = document.getElementById('panelCommentInput');
+
+      let comments = [];
+      let pendingContext = null;
+      let cpSelectedTag = 'Suggestion';
+      let panelSelectedTag = 'Suggestion';
+      let panelFilterTag = 'all';
+      let editingCommentId = null;
+      let sharedBannerText = '';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastBar.textContent = msg;
+        toastBar.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastBar.classList.remove('show'), 2800);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function loadCommentsFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) comments = parsed;
+          }
+          const savedName = localStorage.getItem(NAME_KEY) || '';
+          cpReviewerInput.value = savedName;
+          panelReviewerInput.value = savedName;
+        } catch (_) {
+          comments = [];
+        }
+      }
+
+      function persistComments() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+        } catch (_) {
+          // Ignore storage quota errors in restricted browsing modes
+        }
+      }
+
+      function persistReviewerName(name) {
+        const clean = (name || '').trim();
+        cpReviewerInput.value = clean;
+        panelReviewerInput.value = clean;
+        try {
+          localStorage.setItem(NAME_KEY, clean);
+        } catch (_) {
+          // Ignore storage errors
+        }
+      }
+
+      function updateCommentCounts() {
+        const n = comments.length;
+        document.getElementById('topCommentCount').textContent = n;
+        document.getElementById('fabCommentCount').textContent = n;
+        document.getElementById('drawerCommentCount').textContent = n;
+      }
+
+      function encodeBase64UrlUtf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 1) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeBase64UrlUtf8(b64u) {
+        let b64 = b64u.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function findNearestSectionId(el) {
+        const knownIds = ['arch', 'sim', 'goals', 'models', 'latency', 'safety', 'verify', 'sem8'];
+        let cur = el;
+        while (cur && cur !== document.body) {
+          if (cur.id && knownIds.includes(cur.id)) return cur.id;
+          let prev = cur.previousElementSibling;
+          while (prev) {
+            if (prev.id && knownIds.includes(prev.id)) return prev.id;
+            if (prev.classList && prev.classList.contains('sec-head') && prev.id) return prev.id;
+            prev = prev.previousElementSibling;
+          }
+          cur = cur.parentElement;
+        }
+        return 'general';
+      }
+
+      function sectionLabelForId(id) {
+        const map = {
+          general: 'General / Overall Project',
+          arch: '01 · Interactive Architecture',
+          sim: '02 · Interactive Turn Simulator',
+          goals: '03 · Capabilities & Journey',
+          models: '04 · Models & Speech Stack',
+          latency: '05 · Voice Latency (-47%)',
+          safety: '06 · Safety, RAG & KB',
+          verify: '07 · Verification Summary',
+          sem8: '07 · Semester 7 & 8 Goals'
+        };
+        return map[id] || 'Showcase Section';
+      }
+
+      function detectTargetInfo(el) {
+        const sel = (window.getSelection() ? window.getSelection().toString() : '').trim().replace(/\s+/g, ' ');
+        const rawElText = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ');
+        const snippet = (sel || rawElText).slice(0, 125);
+
+        const inSeg = el.closest('.d-seg');
+        if (el.closest('#detailDrawer') && activeDrawerKey && DEEP_DIVES[activeDrawerKey]) {
+          const item = DEEP_DIVES[activeDrawerKey];
+          const segTitle = inSeg && inSeg.querySelector('h4') ? inSeg.querySelector('h4').textContent.trim() : '';
+          const segId = inSeg ? inSeg.id.replace(/^seg_/, '') : '';
+          return {
+            targetType: segId ? 'drawer-seg' : 'drawer',
+            sectionId: 'arch',
+            drawerKey: activeDrawerKey,
+            segId,
+            deepKey: activeDrawerKey,
+            label: segTitle ? `Side Panel · ${item.title} → ${segTitle}` : `Side Panel · ${item.title}`,
+            snippet
+          };
+        }
+
+        const deepNode = el.closest('[data-deep]');
+        const card = el.closest('.card');
+        const sectionId = findNearestSectionId(el);
+        let cardTitle = '';
+        if (card && card.querySelector('h3')) cardTitle = card.querySelector('h3').textContent.trim();
+        else if (deepNode && deepNode.getAttribute('data-deep') && DEEP_DIVES[deepNode.getAttribute('data-deep')]) {
+          cardTitle = DEEP_DIVES[deepNode.getAttribute('data-deep')].title;
+        }
+
+        const label = cardTitle
+          ? `${sectionLabelForId(sectionId)} · ${cardTitle}`
+          : sectionLabelForId(sectionId);
+
+        return {
+          targetType: 'section',
+          sectionId,
+          drawerKey: '',
+          segId: '',
+          deepKey: deepNode ? deepNode.getAttribute('data-deep') : '',
+          label,
+          snippet
+        };
+      }
+
+      function openCommentPopover(x, y, info) {
+        pendingContext = info;
+        cpTargetLabel.textContent = info.label;
+        if (info.snippet) {
+          cpQuote.textContent = `"${info.snippet}${info.snippet.length >= 125 ? '...' : ''}"`;
+          cpQuote.style.display = 'block';
+        } else {
+          cpQuote.style.display = 'none';
+        }
+        cpCommentInput.value = '';
+        commentPopover.classList.add('open');
+
+        const pad = 12;
+        const w = commentPopover.offsetWidth || 360;
+        const h = commentPopover.offsetHeight || 280;
+        let left = x + 8;
+        let top = y + 8;
+        if (left + w + pad > window.innerWidth) left = window.innerWidth - w - pad;
+        if (top + h + pad > window.innerHeight) top = Math.max(pad, window.innerHeight - h - pad);
+        if (left < pad) left = pad;
+        if (top < pad) top = pad;
+        commentPopover.style.left = left + 'px';
+        commentPopover.style.top = top + 'px';
+        setTimeout(() => cpCommentInput.focus(), 20);
+      }
+
+      function closeCommentPopover() {
+        commentPopover.classList.remove('open');
+        pendingContext = null;
+      }
+
+      function addCommentRecord({ targetType, sectionId, drawerKey, segId, deepKey, label, snippet, tag, author, text }) {
+        const cleanText = (text || '').trim();
+        if (!cleanText) return false;
+        const cleanAuthor = (author || '').trim() || 'Supervisor';
+        persistReviewerName(author || '');
+        const entry = {
+          id: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+          ts: new Date().toISOString(),
+          targetType: targetType || 'section',
+          sectionId: sectionId || 'general',
+          drawerKey: drawerKey || '',
+          segId: segId || '',
+          deepKey: deepKey || '',
+          label: label || sectionLabelForId(sectionId),
+          snippet: snippet || '',
+          tag: tag || 'Suggestion',
+          author: cleanAuthor,
+          text: cleanText
+        };
+        comments.unshift(entry);
+        persistComments();
+        updateCommentCounts();
+        renderCommentsList();
+        return true;
+      }
+
+      function formatCommentTime(iso) {
+        try {
+          return new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+        } catch (_) {
+          return iso || '';
+        }
+      }
+
+      function tagPillClass(tag) {
+        if (tag === 'Approved') return 'pill-ok';
+        if (tag === 'Change Needed') return 'pill-amber';
+        if (tag === 'Question') return 'pill-purple';
+        return 'pill-blue';
+      }
+
+      function renderCommentsList() {
+        const filtered = panelFilterTag === 'all'
+          ? comments
+          : comments.filter((c) => c.tag === panelFilterTag);
+
+        const bannerHtml = sharedBannerText
+          ? `<div class="shared-banner">${escapeHtml(sharedBannerText)}</div>`
+          : '';
+
+        if (!filtered.length) {
+          commentsList.innerHTML = bannerHtml + `
+            <div style="background:#fff;border:1px dashed var(--border);border-radius:12px;padding:24px 18px;text-align:center;color:var(--muted);font-size:0.86rem;line-height:1.6;">
+              <strong style="color:var(--navy);display:block;margin-bottom:4px;">No recorded comments${panelFilterTag !== 'all' ? ' for "' + escapeHtml(panelFilterTag) + '"' : ''} yet.</strong>
+              Right-click on any architecture box, sentence, chart, or side-panel section anywhere in the showcase to attach feedback directly—or type a note above.
+            </div>
+          `;
+          return;
+        }
+
+        commentsList.innerHTML = bannerHtml + filtered.map((c) => {
+          const isEditing = editingCommentId === c.id;
+          return `
+            <div class="comment-card" data-cid="${escapeHtml(c.id)}">
+              <div class="comment-card-top">
+                <div>
+                  <div class="comment-loc">${escapeHtml(c.label)}</div>
+                  <div class="comment-meta">By <strong>${escapeHtml(c.author)}</strong> · ${escapeHtml(formatCommentTime(c.ts))}</div>
+                </div>
+                <span class="pill ${tagPillClass(c.tag)}">${escapeHtml(c.tag)}</span>
+              </div>
+              ${c.snippet ? `<div class="cp-quote" style="margin:6px 0;">"${escapeHtml(c.snippet)}"</div>` : ''}
+              ${isEditing
+                ? `<textarea class="c-textarea" id="editBox_${escapeHtml(c.id)}" style="margin-bottom:8px;">${escapeHtml(c.text)}</textarea>
+                   <div class="comment-card-actions">
+                     <button class="btn-primary" data-cact="save-edit" data-cid="${escapeHtml(c.id)}" type="button">Save Edit</button>
+                     <button class="mini-btn" data-cact="cancel-edit" type="button">Cancel</button>
+                   </div>`
+                : `<div class="comment-text">${escapeHtml(c.text)}</div>
+                   <div class="comment-card-actions">
+                     <button class="mini-btn" data-cact="jump" data-cid="${escapeHtml(c.id)}" type="button">Jump to Spot →</button>
+                     <button class="mini-btn" data-cact="edit" data-cid="${escapeHtml(c.id)}" type="button">Edit</button>
+                     <button class="mini-btn danger" data-cact="delete" data-cid="${escapeHtml(c.id)}" type="button">Delete</button>
+                   </div>`
+              }
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openCommentsDrawer() {
+        renderCommentsList();
+        commentsDrawer.classList.add('open');
+        commentsBack.classList.add('open');
+        commentsDrawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeCommentsDrawer() {
+        commentsDrawer.classList.remove('open');
+        commentsBack.classList.remove('open');
+        commentsDrawer.setAttribute('aria-hidden', 'true');
+      }
+
+      function flashTarget(el) {
+        if (!el) return;
+        el.classList.remove('comment-flash');
+        void el.offsetWidth;
+        el.classList.add('comment-flash');
+        setTimeout(() => el.classList.remove('comment-flash'), 2300);
+      }
+
+      function jumpToComment(c) {
+        closeCommentsDrawer();
+        dismissLandingGate();
+
+        if (c.drawerKey && DEEP_DIVES[c.drawerKey]) {
+          openDrawer(c.drawerKey);
+          if (c.segId) {
+            setTimeout(() => {
+              const segEl = document.getElementById('seg_' + c.segId);
+              if (segEl) {
+                segEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                flashTarget(segEl);
+              }
+            }, 140);
+          }
+          return;
+        }
+
+        closeDrawer();
+        const targetSection = document.getElementById(c.sectionId) || (c.deepKey ? document.querySelector(`[data-deep="${c.deepKey}"]`) : null);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          flashTarget(targetSection);
+        }
+      }
+
+      function buildPlainSummary() {
+        const lines = [
+          'FYP Semester 7 Interactive Showcase — Supervisor Review Comments',
+          `Generated: ${new Date().toLocaleString()} | Total Comments: ${comments.length}`,
+          '=============================================================='
+        ];
+        comments.forEach((c, i) => {
+          lines.push('');
+          lines.push(`${i + 1}. [${c.tag}] ${c.label}`);
+          lines.push(`   By: ${c.author} (${formatCommentTime(c.ts)})`);
+          if (c.snippet) lines.push(`   Ref: "${c.snippet}"`);
+          lines.push(`   Comment: ${c.text}`);
+        });
+        return lines.join('\n');
+      }
+
+      function copyTextReliable(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg);
+        } catch (_) {
+          showToast('Copy blocked by browser—use Export .txt instead.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function loadSharedHashReview() {
+        const hash = window.location.hash || '';
+        if (!hash.startsWith('#review=')) return;
+        try {
+          const payload = hash.slice('#review='.length);
+          const decoded = JSON.parse(decodeBase64UrlUtf8(payload));
+          if (!Array.isArray(decoded) || !decoded.length) return;
+          const existingIds = new Set(comments.map((c) => c.id));
+          let added = 0;
+          decoded.forEach((item) => {
+            if (item && item.text && !existingIds.has(item.id)) {
+              comments.push(item);
+              existingIds.add(item.id);
+              added += 1;
+            }
+          });
+          if (added > 0) persistComments();
+          sharedBannerText = `Loaded ${decoded.length} shared supervisor comment${decoded.length === 1 ? '' : 's'} from review link.`;
+          updateCommentCounts();
+          dismissLandingGate();
+          openCommentsDrawer();
+        } catch (_) {
+          showToast('Could not parse shared review link data.');
+        }
+      }
+
+      // Contextmenu listener covering <main> and #detailDrawer (Shift+Right-Click keeps native browser menu)
+      document.addEventListener('contextmenu', (e) => {
+        if (e.shiftKey) return;
+        if (e.target.closest('input, textarea, select')) return;
+        const inShowcase = e.target.closest('main.wrap') || e.target.closest('#detailDrawer');
+        if (!inShowcase) return;
+        if (e.target.closest('#commentPopover, #commentsDrawer')) return;
+        e.preventDefault();
+        hideTooltip();
+        const info = detectTargetInfo(e.target);
+        openCommentPopover(e.clientX, e.clientY, info);
+      });
+
+      document.getElementById('cpTagPills').addEventListener('click', (e) => {
+        const b = e.target.closest('.tag-pill');
+        if (!b) return;
+        document.querySelectorAll('#cpTagPills .tag-pill').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        cpSelectedTag = b.dataset.tag;
+      });
+
+      document.getElementById('panelTagPills').addEventListener('click', (e) => {
+        const b = e.target.closest('.tag-pill');
+        if (!b) return;
+        document.querySelectorAll('#panelTagPills .tag-pill').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        panelSelectedTag = b.dataset.tag;
+      });
+
+      document.getElementById('panelFilterPills').addEventListener('click', (e) => {
+        const b = e.target.closest('.tag-pill');
+        if (!b) return;
+        document.querySelectorAll('#panelFilterPills .tag-pill').forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        panelFilterTag = b.dataset.tag;
+        renderCommentsList();
+      });
+
+      document.getElementById('cpSaveBtn').addEventListener('click', () => {
+        if (!pendingContext) return;
+        const ok = addCommentRecord({
+          ...pendingContext,
+          tag: cpSelectedTag,
+          author: cpReviewerInput.value,
+          text: cpCommentInput.value
+        });
+        if (!ok) {
+          cpCommentInput.focus();
+          return;
+        }
+        closeCommentPopover();
+        showToast('Comment saved! Open the Comments panel anytime to review or share.');
+      });
+
+      cpCommentInput.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('cpSaveBtn').click();
+        }
+      });
+
+      document.getElementById('cpCancelBtn').addEventListener('click', closeCommentPopover);
+      document.getElementById('cpCloseBtn').addEventListener('click', closeCommentPopover);
+
+      document.getElementById('panelAddBtn').addEventListener('click', () => {
+        const sec = panelSectionSelect.value || 'general';
+        const ok = addCommentRecord({
+          targetType: 'section',
+          sectionId: sec,
+          drawerKey: '',
+          segId: '',
+          deepKey: '',
+          label: sectionLabelForId(sec),
+          snippet: '',
+          tag: panelSelectedTag,
+          author: panelReviewerInput.value,
+          text: panelCommentInput.value
+        });
+        if (!ok) {
+          panelCommentInput.focus();
+          return;
+        }
+        panelCommentInput.value = '';
+        showToast('Comment added and saved in this browser.');
+      });
+
+      commentsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cact]');
+        if (!btn) return;
+        const act = btn.dataset.cact;
+        const cid = btn.dataset.cid;
+        const item = comments.find((c) => c.id === cid);
+        if (act === 'jump' && item) {
+          jumpToComment(item);
+        } else if (act === 'edit' && item) {
+          editingCommentId = cid;
+          renderCommentsList();
+        } else if (act === 'cancel-edit') {
+          editingCommentId = null;
+          renderCommentsList();
+        } else if (act === 'save-edit' && item) {
+          const box = document.getElementById('editBox_' + cid);
+          const updated = box ? box.value.trim() : '';
+          if (updated) {
+            item.text = updated;
+            persistComments();
+            showToast('Comment updated.');
+          }
+          editingCommentId = null;
+          renderCommentsList();
+        } else if (act === 'delete') {
+          comments = comments.filter((c) => c.id !== cid);
+          persistComments();
+          updateCommentCounts();
+          renderCommentsList();
+          showToast('Comment deleted.');
+        }
+      });
+
+      document.getElementById('openCommentsBtn').addEventListener('click', openCommentsDrawer);
+      document.getElementById('fabCommentsBtn').addEventListener('click', openCommentsDrawer);
+      document.getElementById('closeCommentsBtn').addEventListener('click', closeCommentsDrawer);
+      commentsBack.addEventListener('click', closeCommentsDrawer);
+
+      document.getElementById('clearAllCommentsBtn').addEventListener('click', () => {
+        if (!comments.length) return;
+        if (!window.confirm('Clear all saved comments from this browser?')) return;
+        comments = [];
+        sharedBannerText = '';
+        persistComments();
+        updateCommentCounts();
+        renderCommentsList();
+        showToast('All browser comments cleared.');
+      });
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        if (!comments.length) { showToast('Add at least one comment first.'); return; }
+        copyTextReliable(buildPlainSummary(), 'Formatted comments copied! Ready to paste in WhatsApp or Chat.');
+      });
+
+      document.getElementById('copyReviewLinkBtn').addEventListener('click', () => {
+        if (!comments.length) { showToast('Add at least one comment first.'); return; }
+        const base = window.location.href.split('#')[0];
+        const url = base + '#review=' + encodeBase64UrlUtf8(JSON.stringify(comments));
+        copyTextReliable(url, 'Shareable Review Link copied! Send this link so Aftab sees all comments.');
+      });
+
+      document.getElementById('emailCommentsBtn').addEventListener('click', () => {
+        if (!comments.length) { showToast('Add at least one comment first.'); return; }
+        const subject = encodeURIComponent('FYP Sem 7 Showcase — Supervisor Review Comments');
+        const body = encodeURIComponent(buildPlainSummary());
+        window.location.href = `mailto:aftabmehdi514@gmail.com?subject=${subject}&body=${body}`;
+      });
+
+      document.getElementById('exportTxtBtn').addEventListener('click', () => {
+        if (!comments.length) { showToast('No comments to export.'); return; }
+        downloadFile('FYP_Sem7_Supervisor_Comments.txt', buildPlainSummary(), 'text/plain;charset=utf-8');
+        showToast('Downloaded comments as .txt');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        if (!comments.length) { showToast('No comments to export.'); return; }
+        downloadFile('FYP_Sem7_Supervisor_Comments.json', JSON.stringify(comments, null, 2), 'application/json;charset=utf-8');
+        showToast('Downloaded comments as .json');
+      });
+
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        document.getElementById('importCommentsFile').click();
+      });
+
+      document.getElementById('importCommentsFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '[]'));
+            if (!Array.isArray(parsed)) throw new Error('Invalid JSON array');
+            const existingIds = new Set(comments.map((c) => c.id));
+            let added = 0;
+            parsed.forEach((item) => {
+              if (item && item.text && !existingIds.has(item.id)) {
+                comments.push(item);
+                existingIds.add(item.id);
+                added += 1;
+              }
+            });
+            persistComments();
+            updateCommentCounts();
+            renderCommentsList();
+            showToast(`Imported ${added} comment${added === 1 ? '' : 's'}.`);
+          } catch (_) {
+            showToast('Invalid JSON review file.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.addEventListener('mousedown', (e) => {
+        if (commentPopover.classList.contains('open') && !e.target.closest('#commentPopover')) {
+          closeCommentPopover();
+        }
+      });
+
+      loadCommentsFromStorage();
+      updateCommentCounts();
+      loadSharedHashReview();
+
+      // Close drawer, comments, popover, or modal on Esc
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
+          closeCommentPopover();
+          closeCommentsDrawer();
           closeDrawer();
           gModal.classList.remove('open');
           hideTooltip();

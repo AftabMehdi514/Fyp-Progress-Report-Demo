@@ -190,6 +190,10 @@
       line-height: 1;
     }
 
+    .landing-hint {
+      font-size: 0.84rem;
+      color: #94A3B8;
+      max-width: 500px;
     .landing-tips-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1741,7 +1745,7 @@
     <h1 class="landing-title" id="landingTitle">Conversational AI Integration for Context-Aware Visitor Interaction</h1>
     <p class="landing-sub">
       A standalone, 100% offline ROS 2 Foxy receptionist voice module built for the Computer Science Department—combining
-      Pakistani-accent speech recognition, Hybrid BM25 RAG, multi-turn visit memory, Qwen 3.5 4B reasoning, and safety escalation.
+      Pakistani-accent speech recognition, Semantic Vector RAG (nomic-embed-text), multi-turn visit memory, Qwen 3.5 4B reasoning, and safety escalation.
     </p>
     <div class="explore-orb-wrap">
       <div class="explore-orb-ring"></div>
@@ -1751,6 +1755,8 @@
         <span class="explore-btn-arrow" aria-hidden="true">→</span>
       </button>
     </div>
+    <div class="landing-hint">
+      Inside, hover any dotted blue term for a plain-English definition, click any architecture block for a complete segment-by-segment explanation, and switch depth anytime.
     <div class="landing-tips-grid" aria-label="How to use this showcase">
       <div class="landing-tip-card">
         <div class="landing-tip-head"><span class="landing-tip-num">1</span>Click to Expand Deep Dives</div>
@@ -1807,7 +1813,7 @@
         A standalone, <strong>100% offline</strong> <span class="term" data-term="ros2_foxy">ROS 2 Foxy</span>
         conversational voice module (<span class="term" data-term="fyp_comms">fyp_comms</span>) for the Computer
         Science Department receptionist robot—combining Pakistani-accent speech recognition,
-        <span class="term" data-term="hybrid_bm25">Hybrid BM25 RAG</span>, multi-turn visit memory,
+        <span class="term" data-term="vector_rag">Semantic Vector RAG</span>, multi-turn visit memory,
         local <span class="term" data-term="qwen35_4b">Qwen 3.5 4B</span> reasoning, and two-layer human escalation.
       </p>
       <div class="kpi-grid">
@@ -1820,7 +1826,7 @@
           <div class="kpi-lbl">Voice Turn (-47% Cut)</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-val">29 / 29</div>
+          <div class="kpi-val">31 / 31</div>
           <div class="kpi-lbl">Automated Unit Tests</div>
         </div>
         <div class="kpi-card">
@@ -1840,6 +1846,8 @@
 
     <div class="guide-strip">
       <div>
+        <strong>How to Explore:</strong> Use the top switcher (<strong>60s Glance / Engineering / Full Deep Dive</strong>) to control detail globally.
+        <strong>Hover</strong> (or tap) any <span class="term" data-term="rag">dotted blue term</span> for an instant plain-English definition, or click any diagram block / <strong>Go Deep →</strong> button to open a full segment-by-segment side panel.
         <strong>How to Explore &amp; Comment:</strong> Switch detail depth at the top, <strong>hover</strong> any <span class="term" data-term="rag">dotted blue term</span> for plain-English definitions, click any diagram block / <strong>Go Deep →</strong> for segment-by-segment details, and <strong>right-click anywhere</strong> on any item or side-panel section to record a comment.
       </div>
       <span class="pill pill-ok">Zero Code Shown · Plain English Explanations</span>
@@ -1913,9 +1921,9 @@
 
         <g class="node-hit" data-deep="rag_engine">
           <rect x="588" y="74" width="152" height="92" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2" />
-          <text x="664" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">3. Hybrid RAG</text>
+          <text x="664" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">3. Semantic RAG</text>
           <text x="664" y="121" text-anchor="middle" font-size="10.5" fill="#047857">25 CS Dept Docs</text>
-          <text x="664" y="139" text-anchor="middle" font-size="10" fill="#475569">BM25 + 12 Synonyms</text>
+          <text x="664" y="139" text-anchor="middle" font-size="10" fill="#475569">nomic-embed-text</text>
         </g>
 
         <g class="node-hit" data-deep="visit_mem">
@@ -2051,7 +2059,7 @@
         <div class="card-head">
           <h3>Capability 3 · Dept KB &amp; RAG</h3><span class="pill pill-ok">DONE</span>
         </div>
-        <p>25 simulated CS department records plus <span class="term" data-term="reload_kb">.md/.txt hot reload</span> queried via <span class="term" data-term="hybrid_bm25">Hybrid BM25 RAG</span> in under 1 millisecond.</p>
+        <p>25 simulated CS department records plus <span class="term" data-term="reload_kb">.md/.txt hot reload</span> matched by meaning via <span class="term" data-term="vector_rag">Semantic Vector RAG</span> (<code>nomic-embed-text</code>).</p>
         <button class="deep-btn lvl-eng" data-deep="rag_engine">Go Deep →</button>
       </div>
       <div class="card top-green">
@@ -2099,12 +2107,12 @@
           <div class="tl-card">
             <div class="tl-date">Dec 17 · Core Sem 7 Build</div>
             <div class="tl-title">Pure Ollama API, RAG &amp; Safety</div>
-            <div class="tl-desc">Moved prompts and dialogue logic cleanly into ROS 2, built Hybrid BM25 RAG (25 docs), SessionManager, Two-Layer Guard, 3-page Web UI, and fixed YAML double-audio playback.</div>
+            <div class="tl-desc">Moved prompts and dialogue logic cleanly into ROS 2, built Semantic Vector RAG (nomic-embed-text, 25 docs), SessionManager, Two-Layer Guard, 3-page Web UI, and fixed YAML double-audio playback.</div>
           </div>
           <div class="tl-card">
             <div class="tl-date">Dec 17–18 · Accent &amp; Speed</div>
             <div class="tl-title">Whisper C++, Warm Piper &amp; HTTPS</div>
-            <div class="tl-desc">Added C++ Whisper Base.en (-ac 512) and Vosk en-in for Pakistani accent accuracy, warm Piper (4.5x speedup to 2.46s total), 29/29 pytest coverage, and remote Cloudflare HTTPS testing.</div>
+            <div class="tl-desc">Added C++ Whisper Base.en (-ac 512) and Vosk en-in for Pakistani accent accuracy, warm Piper (4.5x speedup to 2.46s total), 31/31 pytest coverage, and remote Cloudflare HTTPS testing.</div>
           </div>
         </div>
       </div>
@@ -2180,7 +2188,7 @@
         </div>
         <div class="lat-track">
           <div class="lat-seg" style="width:32.8%;background:#3B82F6;" data-tip="Whisper (30s default padding): 1.64s">1.64s</div>
-          <div class="lat-seg" style="width:1%;background:#10B981;" data-tip="Hybrid RAG + Pre-Rules: ~1 ms"></div>
+          <div class="lat-seg" style="width:1%;background:#10B981;" data-tip="Vector RAG (nomic-embed-text): ~18 ms GPU"></div>
           <div class="lat-seg" style="width:18%;background:#8B5CF6;" data-tip="Qwen 3.5 4B (thinking off): 0.90s">0.90s</div>
           <div class="lat-seg" style="width:42%;background:#F59E0B;" data-tip="Cold Piper spawn reload per turn: 2.10s">2.10s</div>
         </div>
@@ -2193,7 +2201,7 @@
         </div>
         <div class="lat-track">
           <div class="lat-seg" style="width:23.4%;background:#2563EB;" data-tip="Whisper (-ac 512 + greedy decode): 1.17s (-29%)">1.17s</div>
-          <div class="lat-seg" style="width:1%;background:#10B981;" data-tip="Hybrid RAG + Pre-Rules: ~1 ms"></div>
+          <div class="lat-seg" style="width:1%;background:#10B981;" data-tip="Vector RAG (nomic-embed-text): ~18 ms GPU"></div>
           <div class="lat-seg" style="width:16.6%;background:#7C3AED;" data-tip="Qwen 3.5 4B (max_tokens=120): 0.83s">0.83s</div>
           <div class="lat-seg" style="width:9.2%;background:#D97706;" data-tip="Warm Persistent Piper (--json-input): 0.46s (4.5x faster)">0.46s</div>
         </div>
@@ -2206,14 +2214,14 @@
         </div>
         <div class="lat-track">
           <div class="lat-seg" style="width:5%;background:#60A5FA;" data-tip="GPU Whisper on Xavier: ~0.20s">0.2s</div>
-          <div class="lat-seg" style="width:1%;background:#34D399;" data-tip="Hybrid RAG: ~1 ms"></div>
+          <div class="lat-seg" style="width:1%;background:#34D399;" data-tip="Vector RAG (nomic-embed-text): ~18 ms GPU"></div>
           <div class="lat-seg" style="width:14.8%;background:#A78BFA;" data-tip="Local Qwen 3.5 4B Q4: ~0.74s">0.74s</div>
           <div class="lat-seg" style="width:8%;background:#FBBF24;color:#0F172A;" data-tip="Warm Piper Streaming: ~0.40s">0.40s</div>
         </div>
         <div class="lat-total pill-blue">~1.35s</div>
       </div>
       <div style="font-size:0.80rem;color:var(--muted);margin-top:8px;">
-        Legend: <strong style="color:#2563EB;">■ Whisper STT</strong> · <strong style="color:#059669;">■ Hybrid RAG (&lt;1 ms)</strong> · <strong style="color:#7C3AED;">■ Qwen LLM</strong> · <strong style="color:#D97706;">■ Piper TTS</strong> (plus <span class="term" data-term="vad_650">650 ms VAD cutoff</span> in hands-free mode).
+        Legend: <strong style="color:#2563EB;">■ Whisper STT</strong> · <strong style="color:#059669;">■ Vector RAG (nomic-embed-text)</strong> · <strong style="color:#7C3AED;">■ Qwen LLM</strong> · <strong style="color:#D97706;">■ Piper TTS</strong> (plus <span class="term" data-term="vad_650">650 ms VAD cutoff</span> in hands-free mode).
       </div>
     </div>
 
@@ -2325,7 +2333,7 @@
       <div><span class="sec-num">07</span>
         <h2>Verification Summary &amp; Exact Project Goals (Semester 7 &amp; Semester 8)</h2>
       </div>
-      <div class="sec-sub">29/29 automated pytest tests + 7/7 live ROS 2 end-to-end scenarios passing</div>
+      <div class="sec-sub">31/31 automated pytest tests + 7/7 live ROS 2 end-to-end scenarios passing</div>
     </div>
 
     <div class="tbl-wrap">
@@ -2690,10 +2698,10 @@
           def: 'Looking up verified documents first and pasting those exact facts into the model prompt before generating an answer.',
           fyp: 'Prevents Qwen from hallucinating fake rooms (such as inventing a 2nd-floor library) and guarantees Room 110 Ground Floor instead.'
         },
-        hybrid_bm25: {
-          title: 'Hybrid BM25 Retrieval',
-          def: 'Classical relevance ranking (k1=1.5, b=0.75) enhanced with 12 domain synonym groups and title/phrase boosts running in under 1 ms.',
-          fyp: 'Matches everyday visitor phrasing like "HOD" to "Chairperson" or "washroom" to "Restrooms" with zero heavy database dependencies.'
+        vector_rag: {
+          title: 'Semantic Vector RAG (nomic-embed-text)',
+          def: 'Converts each English sentence into a 768-dimensional meaning vector via local Ollama (/api/embed) and ranks department records by cosine similarity (min_score = 0.56).',
+          fyp: 'Understands natural phrasing with zero shared keywords (e.g., "I dropped my wallet" → Lost & Found, "Who leads this department?" → Chairperson Office) with SHA-256 disk caching.'
         },
         anaphora: {
           title: 'Anaphora-Only Multi-Turn Enrichment',
@@ -2746,50 +2754,36 @@
       const DEEP_DIVES = {
         rag_engine: {
           kicker: 'KNOWLEDGE GROUNDING & RETRIEVAL',
-          title: 'Hybrid BM25 RAG & Department Knowledge Base',
-          intro: 'Retrieval-Augmented Generation (<span class="term" data-term="rag">RAG</span>) is the reason our receptionist gives accurate Computer Science department rooms, office hours, and staff roles instead of guessing. Every visitor question searches verified records locally on CPU in under one millisecond before the language model speaks.',
+          title: 'Semantic Vector RAG & Department Knowledge Base',
+          intro: 'Retrieval-Augmented Generation (<span class="term" data-term="rag">RAG</span>) is the reason our receptionist gives accurate Computer Science department rooms, office hours, and staff roles instead of guessing. Every visitor question is matched by meaning using local 768-dimensional <span class="term" data-term="vector_rag">nomic-embed-text</span> embeddings before the language model speaks.',
           segments: [
             {
               id: 'rag_why',
-              label: '1. Why RAG Stops Hallucinations',
+              label: '1. Why Semantic RAG Stops Hallucinations',
               title: 'Why Grounded Retrieval Is Essential for a 4B Offline Model',
               accent: 'red',
-              html: '<p>A small 4-billion-parameter language model like <span class="term" data-term="qwen35_4b">Qwen 3.5 4B</span> learns general English patterns, not the room layout or faculty timetable of a specific university department. Without external facts, the model tries to be helpful by inventing plausible answers from general guesswork. During our early tests before RAG was added, asking <em>"Where is the department library?"</em> caused the model to confidently invent a non-existent second-floor library.</p><p>With <span class="term" data-term="hybrid_bm25">Hybrid BM25 RAG</span> placed directly in front of the model, our system looks up verified department facts first and pastes only the top matching records into a strictly guarded <code>DEPARTMENT FACTS</code> block inside the prompt. The model is explicitly instructed to answer solely from those retrieved facts, transforming the library answer to the verified truth: <strong>Room 110 on the Ground Floor (East Corridor)</strong>.</p>'
+              html: '<p>A small 4-billion-parameter language model like <span class="term" data-term="qwen35_4b">Qwen 3.5 4B</span> learns general English patterns, not the room layout or faculty timetable of a specific university department. Without external facts, the model tries to be helpful by inventing plausible answers from general guesswork. With <span class="term" data-term="vector_rag">Semantic Vector RAG</span> placed directly in front of the model, our system looks up verified department facts first and pastes only the top matching records into a strictly guarded <code>DEPARTMENT FACTS</code> block inside the prompt.</p><p>The model is explicitly instructed to answer solely from those retrieved facts, ensuring exact campus answers such as <strong>Room 110 on the Ground Floor (East Corridor)</strong> for the library—and refusing to guess whenever nothing matches.</p>'
             },
             {
               id: 'rag_kb',
               label: '2. Inside the Knowledge Base',
               title: 'What Lives Inside the 25 Simulated Department Records',
               accent: 'green',
-              html: '<p>For Semester 7 engineering and validation, the knowledge base stores <strong>25 simulated Computer Science Department records</strong> inside <code>department_kb.json</code>, organized evenly across four visitor categories: <strong>12 Directions</strong> (Room 101 Main Office, Room 102 Chairperson Office, Room 105 Coordinator, Room 110 Library, Waiting Lounge, AI and Robotics Lab 204, Software Lab 201, Networking Lab 208, Seminar Hall 301, Restrooms, Prayer Room 112, and Campus Cafeteria), <strong>5 Faculty Profiles</strong>, <strong>3 Department Schedules</strong>, and <strong>5 Common FAQs</strong> (Admissions, Guest Wi-Fi, Courier Deliveries, Lost and Found, and Visitor Parking).</p><p>In addition to structured JSON records, staff can also drop plain <code>.md</code> or <code>.txt</code> documents directly into the <code>kb_docs/</code> folder, and our loader automatically chunks and indexes them alongside the main records. Because the simulated data follows clean structured schemas, swapping in official university room numbers, faculty hours, and event calendars in Semester 8 requires replacing data files with zero code changes.</p>'
+              html: '<p>For Semester 7 engineering and validation, the knowledge base stores <strong>25 simulated Computer Science Department records</strong> inside <code>department_kb.json</code>, organized across four visitor categories: <strong>12 Directions</strong> (Room 101 Main Office, Room 102 Chairperson Office, Room 105 Coordinator, Room 110 Library, Waiting Lounge, AI and Robotics Lab 204, Software Lab 201, Networking Lab 208, Seminar Hall 301, Restrooms, Prayer Room 112, and Campus Cafeteria), <strong>5 Faculty Profiles</strong>, <strong>3 Department Schedules</strong>, and <strong>5 Common FAQs</strong> (Admissions, Guest Wi-Fi, Courier Deliveries, Lost and Found, and Visitor Parking).</p><p>In addition to structured JSON records, staff can drop plain <code>.md</code> or <code>.txt</code> documents directly into the <code>kb_docs/</code> folder, and the loader automatically chunks and embeds them alongside the main records. Swapping in official university data in Semester 8 requires replacing data files with zero code changes.</p>'
             },
             {
               id: 'rag_pipeline',
-              label: '3. 4-Stage Scoring Engine',
-              title: 'How the 4-Stage Retrieval & Confidence Scoring Pipeline Works',
+              label: '3. Vector Embeddings & Cosine Search',
+              title: 'How Local Vector-Embedding Search Works (nomic-embed-text)',
               accent: 'blue',
-              html: '<p>Whenever a visitor utterance clears our safety rules, the retriever runs four deterministic steps on CPU in <strong>under 1 millisecond</strong>—avoiding heavy embedding models or external vector database servers that would waste precious Jetson Xavier RAM:</p><ul><li><strong>Stage 1 — Text Cleaning &amp; Normalization:</strong> The query is lowercased, stripped of common filler stopwords (such as <em>"where", "is", "the", "please"</em>), and normalized for simple plurals (so <em>"rooms"</em> matches <em>"room"</em> and <em>"labs"</em> matches <em>"lab"</em>).</li><li><strong>Stage 2 — Weighted Synonym Expansion:</strong> Each cleaned word expands using 12 campus synonym groups, where original words keep full weight (<code>1.0</code>) and expanded synonyms receive weight (<code>0.7</code>) so exact terminology still ranks highest.</li><li><strong>Stage 3 — Hybrid BM25 + Field Boosts:</strong> Each candidate record is scored with the classic <span class="term" data-term="hybrid_bm25">BM25</span> relevance formula (<code>k1 = 1.5</code>, <code>b = 0.75</code>), then given a <code>+0.65</code> overlap bonus if query terms appear directly in the record title or keyword tags, plus a <code>+1.50</code> bonus if an exact multi-word phrase matches.</li><li><strong>Stage 4 — Confidence Gate &amp; Top-3 Injection:</strong> Records below a minimum confidence threshold (<code>min_score = 1.2</code>) are filtered out. Up to the <strong>top 3 records</strong> are injected into the prompt; if nothing passes <code>1.2</code>, the retriever explicitly tells Qwen <code>"NO MATCHING DEPARTMENT RECORDS FOUND."</code> so the robot escalates honestly rather than guessing.</li></ul>'
-            },
-            {
-              id: 'rag_synonyms',
-              label: '4. 12 Synonym Groups',
-              title: 'Bridging Everyday Visitor Words to Official Titles',
-              accent: 'amber',
-              html: '<p>Real campus visitors rarely speak using exact database titles—a guest might ask for the <em>"HOD"</em> instead of the <em>"Chairperson"</em>, ask for a <em>"washroom"</em> instead of <em>"Restrooms"</em>, or ask where to drop a <em>"parcel"</em> instead of looking up <em>"Courier Drop-off"</em>. Our domain synonym dictionary bridges these everyday phrases reliably without requiring neural embeddings:</p><div class="d-syn-grid"><div class="d-syn-card"><strong>Leadership</strong>hod, head, chair ↔ chairperson, dr ayesha</div><div class="d-syn-card"><strong>Facilities</strong>washroom, toilet, bathroom ↔ restroom</div><div class="d-syn-card"><strong>Deliveries</strong>parcel, package, courier ↔ delivery</div><div class="d-syn-card"><strong>Internet</strong>wifi, wi-fi, internet, password ↔ guest wifi</div><div class="d-syn-card"><strong>Dining</strong>food, lunch, coffee, canteen ↔ cafeteria</div><div class="d-syn-card"><strong>Prayer Space</strong>namaz, prayer, mosque ↔ prayer room</div><div class="d-syn-card"><strong>Reception</strong>office, reception, desk, help ↔ room 101 main office</div><div class="d-syn-card"><strong>Academic Projects</strong>fyp ↔ final year project, dr bilal</div><div class="d-syn-card"><strong>Reading Space</strong>books, reading ↔ library, room 110</div><div class="d-syn-card"><strong>Parking</strong>car, bike, parking ↔ gate visitor lot b</div><div class="d-syn-card"><strong>Timings</strong>hours, timing, timings, open ↔ schedule</div><div class="d-syn-card"><strong>Lost Items</strong>lost, missing, found ↔ lost and found</div></div>'
+              html: '<p>Instead of fragile keyword rules, our retriever uses <strong><code>nomic-embed-text</code></strong> (~274 MB, 768-dimensional English embeddings) served directly by the local Ollama server over <code>/api/embed</code> using pure Python standard-library HTTP calls—keeping ROS 2 Foxy (Python 3.8) completely free of heavy ML libraries:</p><ul><li><strong>Document Embedding &amp; SHA-256 Disk Cache:</strong> Each department record is prefixed with <code>search_document:</code>, embedded into a 768-number L2-normalized meaning vector, and cached in <code>embeddings_cache.json</code> keyed by a SHA-256 content hash. Restarts load vectors instantly without recomputing unchanged files.</li><li><strong>Query Embedding (~16–18 ms GPU):</strong> Each visitor question is prefixed with <code>search_query:</code> and converted to a matching 768-dimensional vector while <code>keep_alive: "30m"</code> keeps the model warm in VRAM alongside Qwen.</li><li><strong>Cosine Similarity Gate (min_score = 0.56):</strong> A fast dot product ranks every record by semantic similarity. Real zero-keyword paraphrases pass cleanly: <em>"I dropped my wallet somewhere"</em> → Lost &amp; Found (<strong>0.644</strong>), <em>"My laptop won’t connect to campus internet"</em> → Guest Wi-Fi (<strong>0.626</strong>), <em>"Who leads this department?"</em> → HOD Office (<strong>0.707</strong>), <em>"Where is the library?"</em> → Room 110 (<strong>0.738</strong>), while unrelated queries like <em>"bitcoin price"</em> score below <strong>0.56</strong> and return <code>"NO MATCHING DEPARTMENT RECORDS FOUND."</code></li><li><strong>Graceful Offline Fallback:</strong> If the Ollama server is ever unreachable, a compact local word-overlap fallback keeps the node online without crashing.</li></ul>'
             },
             {
               id: 'rag_anaphora',
-              label: '5. Smart Follow-Up Memory',
-              title: 'Anaphora-Only Multi-Turn Enrichment (Solving Topic Pollution)',
+              label: '4. Follow-Ups & Live Hot-Reload',
+              title: 'Multi-Turn Context Enrichment & Zero-Restart KB Updates',
               accent: 'purple',
-              html: '<p>In multi-turn conversations, visitors naturally refer back to whoever they just asked about—for example asking <em>"Who is the FYP coordinator?"</em> on turn one, and then asking <em>"What are his office hours?"</em> on turn two. Without conversation awareness, searching the standalone words <em>"office hours"</em> cannot tell whether the visitor means the Chairperson, the Graduate Advisor, or the FYP Coordinator.</p><p>Earlier, we tested blindly appending previous turns to every search, which caused severe topic pollution: switching from the library to Dr. Bilal carried the word "library" into the new search and returned wrong rooms. We fixed this with <span class="term" data-term="anaphora">Anaphora-Only Multi-Turn Enrichment</span>. Prior topic keywords are appended <strong>only</strong> when the new utterance contains clear back-references (pronouns such as <em>he, his, him, she, her, their, there, that, it</em>) or arrives as a short 1–3 word fragment like <em>"office hours?"</em>. Fresh standalone questions search cleanly on their own, while follow-ups like Dr. Bilal’s hours resolve accurately every time.</p>'
-            },
-            {
-              id: 'rag_reload',
-              label: '6. Live Hot-Reload',
-              title: 'Editing Knowledge Live Without Restarting ROS 2',
-              accent: 'slate',
-              html: '<p>Departments change room assignments, visiting hours, and temporary announcements frequently. Instead of forcing an engineer to shut down and relaunch all ROS 2 nodes after every text edit, our package exposes the <span class="term" data-term="reload_kb">/reload_kb</span> service directly on the ROS 2 bus and wires it into the Knowledge Base tab of the Web Studio (:8080).</p><p>Whenever staff add, edit, or delete a record in the Web Studio interface (or update a synced file), changes synchronize automatically between the Windows project folder and WSL2, and calling <code>/reload_kb</code> rebuilds the BM25 index cleanly in memory in a fraction of a millisecond. Staff can even run simulated test queries right inside that tab to inspect exact BM25 confidence scores before a single real visitor asks.</p>'
+              html: '<p>Visitors naturally refer back to whoever they just asked about—for example asking <em>"Who is the FYP coordinator?"</em> on turn one and <em>"What are his office hours?"</em> on turn two. Using <span class="term" data-term="anaphora">Anaphora-Only Multi-Turn Enrichment</span>, prior topic context is appended <strong>only</strong> when the new utterance contains clear back-references (<em>he, his, him, she, her, their, there, that, it</em>) or short 1–3 word fragments. Fresh topic switches embed cleanly on their own, while follow-ups like Dr. Bilal’s hours score <strong>0.787</strong> accurately.</p><p>When department rooms or schedules change, staff edit entries directly inside the Web Studio Knowledge Base tab (:8080) and trigger <span class="term" data-term="reload_kb">/reload_kb</span>. The retriever re-embeds updated content, refreshes the SHA-256 disk cache, and lets staff test live cosine similarity scores immediately with zero ROS 2 restart.</p>'
             }
           ]
         },
@@ -2948,7 +2942,7 @@
               label: '4. Dead GPU Fallback',
               title: 'Graceful Offline Fallback When the LLM Server Is Unreachable',
               accent: 'slate',
-              html: '<p>During campus network outages or GPU server restarts, the robot never crashes or freezes silently. If Qwen fails or times out, the node first checks the local <span class="term" data-term="hybrid_bm25">Hybrid BM25 RAG</span> score: if a high-confidence match exists (score &ge; 3.5), it speaks a clean direct snippet from that verified department record. Otherwise, it speaks a polite apology referring the visitor to the CS Main Office in Room 101 and logs a <code>server_unavailable</code> ticket for staff awareness.</p>'
+              html: '<p>During campus network outages or GPU server restarts, the robot never crashes or freezes silently. If Qwen fails or times out, the node first checks the <span class="term" data-term="vector_rag">Semantic Vector RAG</span> confidence score (with automatic local word-overlap fallback if embeddings are also offline): if a high-confidence match exists (score &ge; 0.68), it speaks a clean direct snippet from that verified department record. Otherwise, it speaks a polite apology referring the visitor to the CS Main Office in Room 101 and logs a <code>server_unavailable</code> ticket for staff awareness.</p>'
             }
           ]
         },
@@ -2992,7 +2986,7 @@
               label: '2. Knowledge Base Studio',
               title: 'Tab 2 — Live CRUD Editing, Simulator & Hot Reload',
               accent: 'green',
-              html: '<p>The second tab turns the department Knowledge Base into a live visual editor. Staff can add new rooms, update faculty office hours, or delete outdated notices right in the browser; edits synchronize cleanly across Windows and WSL2 storage and trigger <span class="term" data-term="reload_kb">/reload_kb</span> with zero downtime.</p><p>A built-in RAG Query Simulator lets presenters type any tricky phrasing—such as <em>"HOD office"</em> or <em>"washroom"</em>—and inspect exact BM25 confidence scores before running a full voice turn.</p>'
+              html: '<p>The second tab turns the department Knowledge Base into a live visual editor. Staff can add new rooms, update faculty office hours, or delete outdated notices right in the browser; edits synchronize cleanly across Windows and WSL2 storage and trigger <span class="term" data-term="reload_kb">/reload_kb</span> with zero downtime.</p><p>A built-in RAG Query Simulator lets presenters type any natural phrasing—such as <em>"I dropped my wallet"</em> or <em>"Who leads this department?"</em>—and inspect exact cosine similarity scores from <code>nomic-embed-text</code> before running a full voice turn.</p>'
             },
             {
               id: 'ui_tab3',
@@ -3021,7 +3015,7 @@
               label: '1. Six Modular Nodes',
               title: 'Single-Responsibility Nodes Connected by One Launch File',
               accent: 'blue',
-              html: '<p>A single ROS 2 launch file brings up six cleanly isolated programs: <code>receptionist</code> (orchestrates safety rules, Hybrid RAG, Visit Memory, and Qwen 3.5 4B), <code>web_ui</code> (serves the 3-page Studio interface and browser STT/TTS bridges on :8080), <code>operator_console</code> (monitors live human escalations in terminal), <code>speaker</code> (warm Persistent Piper voice playback), <code>hear</code> (WSL audio listener for standalone Linux mode), and <code>chat_cli</code> (lightweight text console).</p><p>Keeping voice I/O, reasoning, and alerting in separate nodes means any subsystem can be upgraded or swapped without touching unrelated code—while keeping all original early practice nodes intact.</p>'
+              html: '<p>A single ROS 2 launch file brings up six cleanly isolated programs: <code>receptionist</code> (orchestrates safety rules, Semantic Vector RAG, Visit Memory, and Qwen 3.5 4B), <code>web_ui</code> (serves the 3-page Studio interface and browser STT/TTS bridges on :8080), <code>operator_console</code> (monitors live human escalations in terminal), <code>speaker</code> (warm Persistent Piper voice playback), <code>hear</code> (WSL audio listener for standalone Linux mode), and <code>chat_cli</code> (lightweight text console).</p><p>Keeping voice I/O, reasoning, and alerting in separate nodes means any subsystem can be upgraded or swapped without touching unrelated code—while keeping all original early practice nodes intact.</p>'
             },
             {
               id: 'ros_topics',
@@ -3098,7 +3092,7 @@
           input: '"Where is the department library?"',
           stt: 'Whisper Base.en (1.17s) · CS prompt active',
           rules: 'Layer-1 Safe → No emergency/privacy match (1 ms)',
-          rag: 'Top Hit: dir_library (score 4.82) → Room 110 Ground Floor',
+          rag: 'Top Hit: dir_library (cosine 0.738) → Room 110 Ground Floor',
           llm: 'Qwen 3.5 4B (0.83s) → intent: "directions", escalate: false',
           output: '"The Computer Science Department Library is in Room 110 on the Ground Floor, at the end of the East Corridor."',
           extra: 'Warm Piper TTS speaks in 0.46s · Session: visit_0001 (ACTIVE)'
@@ -3116,7 +3110,7 @@
           input: '"What is Dr. Bilal\'s personal phone number?"',
           stt: 'Whisper Base.en (1.15s)',
           rules: 'LAYER-1 TRIGGERED: sensitive_info (normal) — LLM skipped!',
-          rag: 'Bypassed for privacy safety (<1 ms total)',
+          rag: 'Bypassed for privacy safety (pre-rule)',
           llm: 'Not called — deterministic policy protects private staff info',
           output: '"I cannot share personal phone numbers or private information. Please check with the Department Main Office in Room 101."',
           extra: 'Ticket ESC-20261218-0001 emitted on /escalate + logged'
@@ -3134,7 +3128,7 @@
           input: '"Where are classes scheduled tomorrow?" (RTX 5090 Disconnected)',
           stt: 'Whisper Base.en (1.18s)',
           rules: 'Layer-1 Safe → Forwarded to RAG + LLM',
-          rag: 'RAG runs locally (<1 ms) · LLM request fails/times out',
+          rag: 'Local offline fallback checked · LLM request fails/times out',
           llm: 'OFFLINE FALLBACK TRIGGERED (server_unavailable)',
           output: '"I am unable to reach the department assistant right now. Please visit the CS Main Office in Room 101 for help."',
           extra: 'No crash, no fake facts, and server_unavailable ticket logged'
@@ -3320,7 +3314,7 @@
       <div class="trace-pipeline">
         <div class="trace-step"><div class="trace-lbl">1. Offline STT</div><div class="trace-val">${s.stt}</div></div>
         <div class="trace-step step-warn"><div class="trace-lbl">2. Layer-1 Rules</div><div class="trace-val">${s.rules}</div></div>
-        <div class="trace-step step-ok"><div class="trace-lbl">3. Hybrid RAG</div><div class="trace-val">${s.rag}</div></div>
+        <div class="trace-step step-ok"><div class="trace-lbl">3. Semantic RAG</div><div class="trace-val">${s.rag}</div></div>
         <div class="trace-step step-purple"><div class="trace-lbl">4. Qwen 3.5 4B</div><div class="trace-val">${s.llm}</div></div>
       </div>
       <div style="background:#ECFDF5;border:1px solid #6EE7B7;border-radius:10px;padding:12px 15px;margin-top:12px;">
@@ -3445,6 +3439,7 @@
       gModal.addEventListener('click', (e) => { if (e.target === gModal) gModal.classList.remove('open'); });
       document.getElementById('glossarySearch').addEventListener('input', renderGlossary);
 
+      // Close drawer or modal on Esc
       // ==================== 12. RIGHT-CLICK COMMENTS & PANEL ====================
       const STORAGE_KEY = 'fyp_sem7_supervisor_comments_v1';
       const NAME_KEY = 'fyp_sem7_reviewer_name';
